@@ -144,7 +144,8 @@ perCh.forEach(({ C, divNum, toc, pages }) => {
 });
 let back = rd('Back1.html');
 back = subst(back, [['ملزمة الفيزياء · السادس العلمي · العام الدراسي 2027', 'ملزمة الفيزياء · الثالث المتوسط · العام الدراسي 2027'], ['يضم الجزء الأول', 'يضم هذا الإصدار'], ['يليه الجزء الثاني: الفصول من الخامس إلى التاسع', CHS.length >= 9 ? 'فصول المنهج التسعة كاملة مع الأسئلة الوزارية لكل الأدوار' : 'تليه بقية فصول المنهج']]);
-const pill = C => `<span style="height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 19px; border: 1.5px solid rgba(240,185,60,0.7); background: rgba(255,255,255,0.06); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px"><b style="color: #F0B93C">${C.n}</b>${C.title}</span>`;
+const big = CHS.length > 6;
+const pill = C => `<span style="height: ${big ? 30 : 38}px; white-space: nowrap; box-sizing: border-box; padding: 0 ${big ? 11 : 16}px; border-radius: 19px; border: 1.5px solid rgba(240,185,60,0.7); background: rgba(255,255,255,0.06); font-weight: 700; font-size: ${big ? 13 : 15}px; display: flex; align-items: center; gap: 8px"><b style="color: #F0B93C">${C.n}</b>${C.title}</span>`;
 back = back.replace(/(<div style="position: absolute; left: 87px; top: 500px;[^>]*>)[\s\S]*?(<\/div>\n<span style="position: absolute; left: 0; right: 0; top: 626px)/, (m, a, b) => a + '\n' + CHS.map(pill).join('\n') + '\n' + b);
 
 // ---- روابط المحاكاة 🔬 (فقط عند الأسئلة والأنشطة التي تحتاج تجربة)

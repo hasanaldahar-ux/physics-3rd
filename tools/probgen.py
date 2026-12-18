@@ -251,3 +251,30 @@ def trans(given, steps, kw=False):
         elif st == 'P1eta': k['P1'] = k['P2'] / k['eta']; add('القدرة الداخلة', ['η = P₂ / P₁  ⟹  P₁ = P₂ / η', f'P₁ = {W(k["P2"])} / {f(k["eta"])}', f'P₁ = {W(k["P1"])} {PU}'], f'P₁ = {W(k["P1"])} {PU}')
         elif st == 'P2eta': k['P2'] = k['P1'] * k['eta']; add('القدرة الخارجة', ['η = P₂ / P₁  ⟹  P₂ = η P₁', f'P₂ = ({f(k["eta"])})({W(k["P1"])})', f'P₂ = {W(k["P2"])} {PU}'], f'P₂ = {W(k["P2"])} {PU}')
     return giv, [], want, L, ' ، '.join(res)
+
+# ── الخلية الشمسية (الفصل الثامن) ──
+def solar(dims=None, A=None, S=1400, I=None, V=None, eta=None, Pout=None, want='eta'):
+    giv, cnv, L, res, wl = [], [], [], [], []
+    N = '①②③④'
+    def add(t, ls, r): L.append(f'§ {N[len(res)]} {t}'); L.extend(ls); res.append(r); wl.append(t)
+    if dims:
+        (a, b, u) = dims; giv.append(f'الأبعاد = {f(a)} {u} × {f(b)} {u}')
+        if u == 'cm': cnv.append(f'{f(a)} cm = {f(a / 100)} m'); cnv.append(f'{f(b)} cm = {f(b / 100)} m'); a, b = a / 100, b / 100
+        A = a * b; add('مساحة الخلية', ['A = الطول × العرض', f'A = {f(a)} × {f(b)}', f'A = {f(A)} m²'], f'A = {f(A)} m²')
+    else: giv.append(f'A = {f(A)} m²')
+    giv.append(f'S = {f(S)} W/m²')
+    if I is not None: giv += [f'I = {f(I)} A', f'V = {f(V)} V']
+    if eta is not None: giv.append(f'η = {f(eta)}')
+    if Pout is not None and want != 'out': giv.append(f'P_out = {f(Pout)} W')
+    Pin = S * A
+    if want in ('in', 'eta', 'out'): add('القدرة الداخلة (المستلمة)', ['P_in = S × A', f'P_in = {f(S)} × {f(A)}', f'P_in = {f(Pin)} W'], f'P_in = {f(Pin)} W')
+    if want == 'eta':
+        if I is not None: Pout = I * V; add('القدرة الخارجة', ['P_out = I V', f'P_out = ({f(I)})({f(V)})', f'P_out = {f(Pout)} W'], f'P_out = {f(Pout)} W')
+        e = Pout / Pin * 100; s, ap = g(e)
+        add('كفاءة الخلية', ['η = (P_out / P_in) × 100%', f'η = ({f(Pout)} / {f(Pin)}) × 100%', f'η {"≈" if ap else "="} {s} %'], f'η {"≈" if ap else "="} {s} %')
+    if want == 'out':
+        Po = eta * Pin; add('القدرة الخارجة (الناتجة)', ['P_out = η × P_in', f'P_out = ({f(eta)})({f(Pin)})', f'P_out = {f(Po)} W'], f'P_out = {f(Po)} W')
+    if want == 'iv':
+        Po = I * V; add('القدرة الخارجة', ['P = I V', f'P = ({f(I)})({f(V)})', f'P = {f(Po)} W'], f'P = {f(Po)} W')
+        giv = [f'I = {f(I)} A', f'V = {f(V)} V']; L = L[-4:]; L[0] = '§ ① القدرة الخارجة'; res = res[-1:]; wl = ['القدرة الخارجة']
+    return giv, cnv, wl, L, ' ، '.join(res)
