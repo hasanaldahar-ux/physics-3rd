@@ -105,7 +105,7 @@ ${keep}<svg viewBox="0 0 348 34" style="position: absolute; left: 400px; top: 45
 <span style="position: absolute; left: 40px; right: 40px; top: 842px; height: 1px; background: linear-gradient(90deg, rgba(240,185,60,0), rgba(240,185,60,0.8), rgba(240,185,60,0))"></span>
 <span style="position: absolute; left: 0; right: 0; top: 858px; text-align: center; font-weight: 600; font-size: 15px; color: #E9DDFB">إعداد</span>
 <span style="position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: 62px; line-height: 1.25; color: #F5C04A; text-shadow: 0 4px 12px rgba(20,6,50,0.45)">مدارس الأمراء الأهلية</span>
-<span style="position: absolute; left: 0; right: 0; top: 968px; display: flex; justify-content: center"><span style="padding: 4px 22px; border-radius: 18px; border: 1.5px solid rgba(240,185,60,0.8); background: rgba(255,255,255,0.07); font-weight: 700; font-size: 16px">قسم العلوم · الفيزياء</span></span>
+<span style="position: absolute; left: 0; right: 0; top: 968px; display: flex; justify-content: center"><span style="padding: 4px 22px; border-radius: 18px; border: 1.5px solid rgba(240,185,60,0.8); background: rgba(255,255,255,0.07); font-weight: 700; font-size: 16px">ملزمة الفيزياء</span></span>
 <div style="position: absolute; left: 40px; right: 40px; top: 1040px; height: 50px; box-sizing: border-box; padding: 0 22px; border-radius: 25px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px"><span>مكتبة مدارس الامراء الأهلية · البصرة · قضاء الصادق</span><span style="direction: ltr">0770 567 6463</span></div>
 </div>
 </div>`;
@@ -142,12 +142,12 @@ const brand = h => h
   .split('assets/logo.png').join('assets/school-logo.png')
   .split('شعار الأستاذ عبد الحسن الدهر').join('شعار مدارس الأمراء الأهلية')
   .split('أ. عبد الحسن الدهر').join('مدارس الأمراء الأهلية')
-  .replace(/ماجستير فيزياء (<span style="color: #C4B1EE; padding: 0 4px">\|<\/span> <span style="color: #6D28D9">)كنز الفيزياء<\/span>/g, 'قسم العلوم $1ملزمة الفيزياء</span>')
+  .replace(/ماجستير فيزياء (<span style="color: #C4B1EE; padding: 0 4px">\|<\/span> <span style="color: #6D28D9">)كنز الفيزياء<\/span>/g, 'ملزمة الفيزياء $1الثالث المتوسط</span>')
   .replace(/<span aria-hidden="true" style="width: 1px; height: 12px; background: #C4B1EE; margin: 0 5px"><\/span>\n<svg[^\n]*<\/svg>\n<span>@ph_aldahar<\/span>\n/g, '')
   .replace('font-weight: 800; font-size: 46px; line-height: 1.2">كنز الفيزياء</span>', 'font-weight: 800; font-size: 46px; line-height: 1.2">ملزمة الفيزياء</span>')
   .replace(/<img src="assets\/calli-gold.png"[^>]*>/, '<span style="position: absolute; left: 0; right: 0; top: 728px; text-align: center; font-family: \'El Messiri\', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.6; color: #F5C04A">مدارس الأمراء الأهلية</span>')
   .replace(/<div style="position: absolute; left: 56px; right: 56px; top: 930px;[\s\S]*?\n<\/div>\n(?=<span style="position: absolute; left: 0; right: 0; top: 1040px)/, '<div style="position: absolute; left: 0; right: 0; top: 940px; display: flex; justify-content: center"><span style="height: 50px; box-sizing: border-box; padding: 0 30px; border-radius: 25px; background: rgba(255,255,255,0.09); display: flex; align-items: center; font-family: \'Cairo\', sans-serif; font-weight: 700; font-size: 18px; direction: ltr">0770 567 6463</span></div>\n')
-  .split('>ماجستير فيزياء<').join('>قسم العلوم · الفيزياء<').split('كنز الفيزياء · مدارس الأمراء الأهلية · ماجستير فيزياء').join('مدارس الأمراء الأهلية · قسم العلوم · ملزمة الفيزياء')
+  .split('>ماجستير فيزياء<').join('>ملزمة الفيزياء<').split('كنز الفيزياء · مدارس الأمراء الأهلية · ماجستير فيزياء').join('مدارس الأمراء الأهلية · ملزمة الفيزياء')
   .replace('left: 317px; top: 846px; width: 160px', 'left: 277px; top: 846px; width: 240px')
   .replace('<head>', '<head><script>window.DAHR_LOGO="assets/school-logo.png"</script>');
 const html = brand(head + topbar + defs + '\n<div id="book">' + main + logo.replace('N1Logo', 'N1Logo') + out.join('') + div + chapPages.map(p => p.html).join('') + back + '</div>\n' + data + tail);
