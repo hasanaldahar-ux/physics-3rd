@@ -6,7 +6,7 @@ const [SRC, TPL] = process.argv.slice(2);
 const rd = f => fs.readFileSync(path.join(TPL, f), 'utf8');
 const CH = { label: 'الفصل الأول', title: 'الكهربائية الساكنة', en: 'Static Electricity' };
 
-let head = rd('head.html').replace(/<title>[^<]*<\/title>/, '<title>فيزياء الثالث المتوسط · الفصل الأول · ملزمة تفاعلية</title>')
+let head = rd('head.html').replace(/<title>[^<]*<\/title>/, '<title>فيزياء الثالث المتوسط · ملزمة تفاعلية</title>')
   .replace('</head>', `<style>${fs.readFileSync(path.join(ROOT, 'tools/content.css'), 'utf8')}</style></head>`);
 
 // الهيكل: رأس وتذييل القالب نفسه (part1/قالب-الراس-والتذييل.html)
@@ -47,30 +47,45 @@ const SKEL = `<div class="pg" data-src="" data-num="0">
 </div>
 </div>`;
 
-// محتوى الملزمة: ألوان الرسوم إلى ألوان القالب
-let src = fs.readFileSync(SRC, 'utf8');
-const body = src.slice(src.indexOf('<body>') + 6, src.lastIndexOf('</body>'))
-  .replace(/#13315C/gi, '#3B1378').replace(/#0B2545/gi, '#2E1065').replace(/#C9A227/gi, '#F5A623').replace(/#B3261E/gi, '#BE185D').replace(/font-family="DejaVu Sans"/g, 'font-family="Cairo"').replace(/font-family="Tajawal"/g, 'font-family="Cairo"');
-const defs = body.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0];
-
-const stage = `${head}<body style="margin:0">${defs}<template id="skel">${SKEL}</template><div id="src" style="position:absolute;left:-9999px;width:794px">${body.replace(defs, '')}</div><div id="out"></div><script src="../tools/paginate.js"></script></body></html>`;
-fs.writeFileSync(path.join(ROOT, 'part1/_stage.html'), stage);
-
+// الفصول المتوفرة: content/chN.html
+const CHS = [
+  { n: 1, label: 'الفصل الأول', title: 'الكهربائية الساكنة', en: 'Static Electricity' },
+  { n: 2, label: 'الفصل الثاني', title: 'المغناطيسية', en: 'Magnetism' },
+  { n: 3, label: 'الفصل الثالث', title: 'التيار الكهربائي والدوائر', en: 'Electric Current & Circuits' },
+  { n: 4, label: 'الفصل الرابع', title: 'البطاريات', en: 'Batteries' },
+  { n: 5, label: 'الفصل الخامس', title: 'القدرة والطاقة الكهربائية', en: 'Electric Power & Energy' },
+  { n: 6, label: 'الفصل السادس', title: 'الكهرومغناطيسية', en: 'Electromagnetism' },
+  { n: 7, label: 'الفصل السابع', title: 'المحولة ونقل الطاقة', en: 'Transformers' },
+  { n: 8, label: 'الفصل الثامن', title: 'مصادر الطاقة', en: 'Energy Sources' },
+  { n: 9, label: 'الفصل التاسع', title: 'الاتصالات والغلاف الجوي', en: 'Communications & Atmosphere' },
+].filter(c => fs.existsSync(path.join(ROOT, `content/ch${c.n}.html`)));
+const recolor = h => h.replace(/#13315C/gi, '#3B1378').replace(/#0B2545/gi, '#2E1065').replace(/#C9A227/gi, '#F5A623').replace(/#B3261E/gi, '#BE185D').replace(/font-family="DejaVu Sans"/g, 'font-family="Cairo"').replace(/font-family="Tajawal"/g, 'font-family="Cairo"');
+let defs = null;
 const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
-const pg = await br.newPage({ viewport: { width: 900, height: 1200 } });
-pg.on('console', m => console.log('[page]', m.text()));
-await pg.goto('file://' + path.join(ROOT, 'part1/_stage.html'));
-await pg.evaluate(() => document.fonts.ready);
-await pg.waitForTimeout(500);
-const R = await pg.evaluate(o => window.BUILD(o), { chTitle: CH.title, chLabel: CH.label });
+let num = 0; const out = [], chapPages = [], perCh = [];
+for (const C of CHS) {
+  const src = fs.readFileSync(path.join(ROOT, `content/ch${C.n}.html`), 'utf8');
+  let body = recolor(src.slice(src.indexOf('<body>') + 6, src.lastIndexOf('</body>')));
+  const d = body.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/);
+  if (d) { if (!defs) defs = d[0]; body = body.replace(d[0], ''); }
+  const stage = `${head}<body style="margin:0">${defs}<template id="skel">${SKEL}</template><div id="src" style="position:absolute;left:-9999px;width:794px">${body}</div><div id="out"></div><script src="../tools/paginate.js"></script></body></html>`;
+  fs.writeFileSync(path.join(ROOT, 'part1/_stage.html'), stage);
+  const pg = await br.newPage({ viewport: { width: 900, height: 1200 } });
+  pg.on('console', m => console.log(`[ch${C.n}]`, m.text()));
+  await pg.goto('file://' + path.join(ROOT, 'part1/_stage.html'));
+  await pg.evaluate(() => document.fonts.ready);
+  await pg.waitForTimeout(400);
+  const R = await pg.evaluate(o => window.BUILD(o), { chTitle: C.title, chLabel: C.label });
+  await pg.close();
+  const pages = R.pages.slice(R.divAt[0] || 0);
+  num++; const divNum = num; const toc = [];
+  const cp = pages.map((p, i) => { num++; const key = `N${C.n}P` + String(i + 1).padStart(2, '0'); p.lessons.forEach(([n, t]) => toc.push([n, t, num])); return { key, num, ch: C.n, html: p.html.replace('data-src=""', `data-src="${key}.dc.html"`).replace('data-num="0"', `data-num="${num}"`).replace('{{NUM}}', num), text: p.text }; });
+  perCh.push({ C, divNum, toc, pages: cp });
+  chapPages.push(...cp);
+}
 await br.close();
 fs.unlinkSync(path.join(ROOT, 'part1/_stage.html'));
-
-// ترقيم الصفحات وأسماؤها
-const out = []; let num = 0, pn = 0; const toc = [], keyOf = [];
-const intro = R.pages.slice(0, R.divAt[0]), chap = R.pages.slice(R.divAt[0]);
-intro.forEach((p, i) => { num++; keyOf.push(null); out.push(p.html.replace('data-src=""', `data-src="F${String(i + 1).padStart(2, '0')}.dc.html"`).replace('data-num="0"', `data-num="${num}"`).replace('{{NUM}}', num)); });
-const chapPages = chap.map((p, i) => { num++; const key = 'N1P' + String(i + 1).padStart(2, '0'); p.lessons.forEach(([n, t]) => toc.push([n, t, num])); return { key, num, html: p.html.replace('data-src=""', `data-src="${key}.dc.html"`).replace('data-num="0"', `data-num="${num}"`).replace('{{NUM}}', num), text: p.text }; });
+const intro = [];
 
 // رمز QR «امسح الرمز» أعلى كل صفحة (كما في القالب): يفتح الصفحة نفسها في موقع الملزمة
 const QRB = 'https://hasanaldahar-ux.github.io/physics-3rd/part1/#';
@@ -80,8 +95,9 @@ chapPages.forEach(p => { const [d, n] = QR[p.key]; p.html = p.html.replace(/^(<d
 // صفحات القالب: الغلاف، الشعار، فاصل الفصل، الغلاف الخلفي
 const subst = (s, a) => a.reduce((x, [f, t]) => { if (!x.includes(f)) throw new Error('missing: ' + f.slice(0, 50)); return x.split(f).join(t); }, s);
 const chip = n => `<div style="display: flex; align-items: center; gap: 12px"><span style="width: 29px; height: 29px; flex-shrink: 0; border-radius: 50%; background: #F0B93C; color: #2E1065; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center">${n[0]}</span><span style="font-weight: 700; font-size: 18px; line-height: 1.3">${n[1]}</span></div>`;
+const chipS = n => CHS.length > 3 ? `<div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #F0B93C; color: #2E1065; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">${n[0]}</span><span style="font-weight: 700; font-size: 14px; line-height: 1.2">${n[1]}</span></div>` : chip(n);
 let main = rd('Main.html').replace('assets/cover-bg.png', 'assets/cover-bg.jpg').replace('العام الدراسي 2027', 'الثالث المتوسط، العام الدراسي 2027');
-main = main.replace(/>الجزء الأول</, '>الفصل الأول<').replace(/(<div style="position: absolute; left: 400px; top: 262px;[^>]*>)[\s\S]*?(<\/div>\n<\/div>\n<\/div>)$/, (m, a) => a + '\n' + chip(['1', 'الكهربائية الساكنة']) + '\n<div style="font-weight: 600; font-size: 14px; line-height: 1.6; color: #E9DDFB">الشحنة · طرائق الشحن · الكشاف الكهربائي · قانون كولوم · المجال الكهربائي</div>\n</div>\n</div>\n</div>');
+main = main.replace(/>الجزء الأول</, CHS.length > 1 ? '>الفصول ١–' + CHS.length + '<' : '>الفصل الأول<').replace(/(<div style="position: absolute; left: 400px; top: 262px;[^>]*>)[\s\S]*?(<\/div>\n<\/div>\n<\/div>)$/, (m, a) => a + '\n' + CHS.map(c => chipS([String(c.n), c.title])).join('\n') + '\n</div>\n</div>\n</div>');
 main = main.replace(/<\/div>\n<\/div>\n?$/, '<span style="position: absolute; right: 146px; top: 95px; font-family: \'Cairo\', sans-serif; font-weight: 600; font-size: 13.4px; line-height: 1.4; color: #EDE4FB">ملزمة الفيزياء · الثالث المتوسط</span>\n</div>\n</div>');
 // الغلاف بهوية مدارس الأمراء الأهلية (بدل صورة الأستاذ واسمه): الشعار من part1/assets/school-logo.png
 {
@@ -111,27 +127,38 @@ ${keep}<svg viewBox="0 0 348 34" style="position: absolute; left: 400px; top: 45
 </div>`;
 }
 const logo = rd('N1Logo.html');
-let div = rd('Div1.html');
-div = subst(div, [['>الجزء الأول<', '>الثالث المتوسط<'], ['>المتسعات</h1>', '>الكهربائية الساكنة</h1>'], ['>Capacitors<', `>${CH.en}<`]]);
-const bankP = null, testP = null, probP = chapPages.find(p => p.text.includes('مسائل الفصل وحلولها'));
-const row = (n, t, p, hl) => `<div class="toc-row${hl ? ' toc-hl' : ''}" style="height: 38px"><span class="toc-n">${n}</span><span class="toc-t">${t}</span><span class="toc-l"></span><span class="toc-p">${p}</span></div>`;
-const rows = toc.filter(([n]) => /^\d/.test(n)).map(([n, t, p]) => row(n, t, p)).concat([bankP && row('أسئلة', 'بنك الأسئلة الوزارية وأجوبتها', bankP.num, 1), probP && row('مسائل', 'مسائل الفصل وحلولها', probP.num, 1), testP && row('اختبار', 'اختبر نفسك: نموذج على الفصل', testP.num, 1)].filter(Boolean));
-div = div.replace(/(<div style="position: absolute; left: 56px; right: 56px; top: 506px; display: flex; flex-direction: column">)[\s\S]*?(\n<\/div>\n<span)/, (m, a, b) => a + '\n' + rows.join('\n') + b);
+const ORD = ['', '01', '02', '03', '04', '05', '06', '07', '08', '09'];
+const row = (n, t, p, hl) => `<div class="toc-row${hl ? ' toc-hl' : ''}" style="height: ${hl ? 38 : 38}px"><span class="toc-n">${n}</span><span class="toc-t">${t}</span><span class="toc-l"></span><span class="toc-p">${p}</span></div>`;
+const divs = {};
+perCh.forEach(({ C, divNum, toc, pages }) => {
+  let div = rd('Div1.html').replace('data-src="Div1.dc.html"', `data-src="Div${C.n}.dc.html"`).replace('data-num="0"', `data-num="${divNum}"`);
+  div = subst(div, [['>الجزء الأول<', '>الثالث المتوسط<'], ['>الفصل الأول<', `>${C.label}<`], ['>المتسعات</h1>', `>${C.title}</h1>`], ['>Capacitors<', `>${C.en}<`], ['>01<', `>${ORD[C.n]}<`]]);
+  if (C.title.length > 12) div = div.replace('font-size: 68px; line-height: 1.2; color: #FFFFFF; white-space: nowrap">' + C.title, 'font-size: 50px; line-height: 1.2; color: #FFFFFF; white-space: nowrap">' + C.title);
+  const probP = pages.find(p => p.text.includes('مسائل الفصل وحلولها'));
+  let rows = toc.filter(([n]) => /^\d/.test(n)).map(([n, t, p]) => row(n, t, p));
+  if (probP) rows.push(row('مسائل', 'مسائل الفصل وحلولها', probP.num, 1));
+  const sum = toc.find(([n, t]) => /^خلاصة/.test(t)); if (sum) rows.push(row('★', sum[1], sum[2], 1));
+  if (rows.length > 14) div = div.replace('top: 506px; display: flex; flex-direction: column">', 'top: 506px; display: flex; flex-direction: column; zoom: ' + (14 / rows.length).toFixed(3) + '">');
+  div = div.replace(/(<div style="position: absolute; left: 56px; right: 56px; top: 506px; display: flex; flex-direction: column[^>]*>)[\s\S]*?(\n<\/div>\n<span)/, (m, a, b) => a + '\n' + rows.join('\n') + b);
+  divs[C.n] = { html: div, probP };
+});
 let back = rd('Back1.html');
-back = subst(back, [['ملزمة الفيزياء · السادس العلمي · العام الدراسي 2027', 'ملزمة الفيزياء · الثالث المتوسط · العام الدراسي 2027'], ['يضم الجزء الأول', 'يضم هذا الإصدار'], ['يليه الجزء الثاني: الفصول من الخامس إلى التاسع', 'تليه بقية فصول المنهج: من الفصل الثاني إلى التاسع']]);
-back = back.replace(/(<div style="position: absolute; left: 87px; top: 500px;[^>]*>)[\s\S]*?(<\/div>\n<span style="position: absolute; left: 0; right: 0; top: 626px)/, (m, a, b) => a + '\n<span style="height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 19px; border: 1.5px solid rgba(240,185,60,0.7); background: rgba(255,255,255,0.06); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px"><b style="color: #F0B93C">1</b>الكهربائية الساكنة</span>\n' + b);
+back = subst(back, [['ملزمة الفيزياء · السادس العلمي · العام الدراسي 2027', 'ملزمة الفيزياء · الثالث المتوسط · العام الدراسي 2027'], ['يضم الجزء الأول', 'يضم هذا الإصدار'], ['يليه الجزء الثاني: الفصول من الخامس إلى التاسع', CHS.length >= 9 ? 'فصول المنهج التسعة كاملة مع الأسئلة الوزارية لكل الأدوار' : 'تليه بقية فصول المنهج']]);
+const pill = C => `<span style="height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 19px; border: 1.5px solid rgba(240,185,60,0.7); background: rgba(255,255,255,0.06); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px"><b style="color: #F0B93C">${C.n}</b>${C.title}</span>`;
+back = back.replace(/(<div style="position: absolute; left: 87px; top: 500px;[^>]*>)[\s\S]*?(<\/div>\n<span style="position: absolute; left: 0; right: 0; top: 626px)/, (m, a, b) => a + '\n' + CHS.map(pill).join('\n') + '\n' + b);
 
 // ---- روابط المحاكاة 🔬 (فقط عند الأسئلة والأنشطة التي تحتاج تجربة)
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/links.json'), 'utf8'));
 const links = [], miss = [];
-const bI = bankP ? chapPages.indexOf(bankP) : 1e9;
-L.links.forEach(l => { const p = chapPages.find((p, i) => (l.bank ? i >= bI : i < bI) && p.text.includes(l.text)); if (!p) { miss.push(l.text); return; } links.push({ page: p.key, text: l.text, lab: 'static', preset: l.preset, all: false }); });
+const ch1P = chapPages.filter(p => p.ch === 1);
+L.links.forEach(l => { const p = ch1P.find(p => p.text.includes(l.text)); if (!p) { miss.push(l.text); return; } links.push({ page: p.key, text: l.text, lab: 'static', preset: l.preset, all: false }); });
 const sims = {};
-L.pages.forEach(s => { const p = chapPages.find(p => p.text.includes(s.at)); if (!p) { miss.push(s.at); return; } (sims[p.key] = sims[p.key] || []).push({ kind: 'phys', name: 'static', preset: s.preset, label: s.label }); });
+L.pages.forEach(s => { const p = ch1P.find(p => p.text.includes(s.at)); if (!p) { miss.push(s.at); return; } (sims[p.key] = sims[p.key] || []).push({ kind: 'phys', name: 'static', preset: s.preset, label: s.label }); });
 if (miss.length) console.warn('NOT FOUND:', miss);
 
+const opts = perCh.map(({ C }) => `<option value="Div${C.n}.dc.html">${C.label}: ${C.title}</option>` + (divs[C.n].probP ? `<option value="${divs[C.n].probP.key}.dc.html">&nbsp;&nbsp;مسائل ${C.label}</option>` : '')).join('');
 const topbar = `<body>
-<div class="topbar"><span>فيزياء الثالث المتوسط · الفصل الأول</span><span class="navs"><select id="chsel"><option value="">انتقل إلى…</option><option value="N1Logo.dc.html">الفصل الأول</option>${bankP ? `<option value="${bankP.key}.dc.html">الأسئلة الوزارية</option>` : ''}${probP ? `<option value="${probP.key}.dc.html">مسائل الفصل وحلولها</option>` : ''}</select><select id="tpsel"><option value="">مواضيع الفصل…</option></select></span><small>🔬 = افتح المحاكاة</small></div>\n`;
+<div class="topbar"><span>فيزياء الثالث المتوسط</span><span class="navs"><select id="chsel"><option value="">انتقل إلى…</option>${opts}</select><select id="tpsel"><option value="">مواضيع الفصل…</option></select></span><small>🔬 = افتح المحاكاة</small></div>\n`;
 let tail = rd('tail.html');
 tail = tail.slice(tail.indexOf('<script src="lab3d.js">'));
 tail = tail.replace(/<script src="lab3d.js"><\/script>.*?<script src="sabora-book.js\?v=1215a"><\/script>/, '<script src="phys.js"></script><script src="static.js"></script><script src="book.js"></script><script src="sabora-book.js?v=1215a"></script>');
@@ -150,8 +177,8 @@ const brand = h => h
   .split('>ماجستير فيزياء<').join('>ملزمة الفيزياء<').split('كنز الفيزياء · مدارس الأمراء الأهلية · ماجستير فيزياء').join('مدارس الأمراء الأهلية · ملزمة الفيزياء')
   .replace('left: 317px; top: 846px; width: 160px', 'left: 277px; top: 846px; width: 240px')
   .replace('<head>', '<head><script>window.DAHR_LOGO="assets/school-logo.png"</script>');
-const html = brand(head + topbar + defs + '\n<div id="book">' + main + logo.replace('N1Logo', 'N1Logo') + out.join('') + div + chapPages.map(p => p.html).join('') + back + '</div>\n' + data + tail);
+const html = brand(head + topbar + defs + '\n<div id="book">' + main + logo.replace('N1Logo', 'N1Logo') + perCh.map(({ C, pages }) => divs[C.n].html + pages.map(p => p.html).join('')).join('') + back + '</div>\n' + data + tail);
 fs.mkdirSync(path.join(ROOT, 'part1'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'part1/index.html'), html);
-console.log('pages:', intro.length, '+', chapPages.length, 'links', links.length, 'sims', Object.keys(sims).length, 'bytes', html.length);
+console.log('chapters', CHS.map(c => c.n).join(','), 'pages:', chapPages.length, 'links', links.length, 'sims', Object.keys(sims).length, 'bytes', html.length);
 fs.writeFileSync(path.join(ROOT, 'tools/pages.txt'), chapPages.map(p => p.key + ' ' + p.text.slice(0, 160)).join('\n'));

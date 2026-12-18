@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await b.newPage({ viewport: { width: 794, height: 1123 } });
+await p.goto('http://localhost:8765/part1/index.html'); await p.waitForTimeout(1500);
+const src = (await import('fs')).readFileSync('tools/pdf.mjs','utf8');
+const fn = src.match(/await p\.evaluate\(\(\) => \{([\s\S]*?)\n\}\);/)[1];
+await p.evaluate(fn);
+await p.emulateMedia({media:'print'});
+console.log(await p.evaluate(()=>{const o=[];o.push('body '+JSON.stringify(document.body.getBoundingClientRect()));[...document.body.children].slice(0,6).forEach(c=>{const r=c.getBoundingClientRect();o.push(c.tagName+'.'+c.className+' top '+r.top+' h '+r.height)});const pg=document.querySelector('.sheet .pg');o.push('pg '+JSON.stringify(pg.getBoundingClientRect())+' zoom '+getComputedStyle(pg).zoom+' tf '+getComputedStyle(pg).transform);return o.join('\n')}));
+await b.close();
