@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const p = await b.newPage({viewport:{width:900,height:1200}});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/part1/index.html#N1P04.dc.html'); await p.waitForTimeout(1500);
+console.log('pgsims', await p.$$eval('.pgsims', a=>a.length));
+const pg = await p.$('.pg[data-src="N1P04.dc.html"]'); await pg.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+await p.click('.pg[data-src="N1P04.dc.html"] .pgsims .tog'); await p.waitForTimeout(300);
+await pg.screenshot({path:'/tmp/ps1.png'});
+const items = await p.$$('.pg[data-src="N1P04.dc.html"] .pgsims button:not(.tog)'); console.log('items', items.length);
+await items[1].click(); await p.waitForTimeout(800); await p.screenshot({path:'/tmp/ps2.png'});
+console.log('errs', errs);
+await b.close();
