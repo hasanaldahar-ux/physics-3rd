@@ -34,8 +34,8 @@ def expr(s):
     if ' / ' not in s and '√(' not in s: return s
     out = []
     for j, chunk in enumerate(re.split(r'\s*⟹\s*', s)):
-        parts = re.split(r'\s+=\s+', chunk)
-        seg = " = ".join(f"<span class=\"sd\">{side(p)}</span>" for p in parts)
+        parts = re.split(r'\s+(=|∝)\s+', chunk)
+        seg = ''.join(f' {p} ' if k % 2 else f'<span class="sd">{side(p)}</span>' for k, p in enumerate(parts))
         out.append(f'<span class="eqc">{seg}</span>')
     return '<span class="imp">⟹</span>'.join(out)
 

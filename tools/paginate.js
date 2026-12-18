@@ -42,6 +42,8 @@ window.BUILD = async function (opt) {
     if (!title && !(tag && tag.querySelector('.wzl')) && kind !== 'law' && kind !== 'note') hd.querySelector('.chip').style.marginLeft = '0';
     b.appendChild(hd); if (tag) tag.remove();
     [...el.childNodes].forEach(n => { if (n.nodeType === 1) b.appendChild(conv(n, true)); });
+    // المسألة والمثال المحلول: «وزاري والسنة والدور» في سطر عنوان المسألة نفسه
+    if (/^(مسألة|مثال محلول)/.test(lab)) { const w = b.querySelector(':scope > p.wzq'); if (w) { const sp = document.createElement('span'); sp.className = 'hdwz'; sp.innerHTML = w.innerHTML; hd.appendChild(sp); w.remove(); } }
     b.querySelectorAll('p.ans').forEach(p => p.insertAdjacentHTML('afterbegin', '<span class="jm">ج</span>'));
     if (kind === 'why' && b.querySelector('p.q')) b.querySelectorAll(':scope > p:not(.q)').forEach(p => p.insertAdjacentHTML('afterbegin', '<span class="jm">ج</span>'));
     return b;
