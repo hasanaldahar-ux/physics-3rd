@@ -63,3 +63,56 @@
 .cap2{margin:0;text-align:center;font-size:11px;font-weight:700;color:#6D28D9}
 b.k{color:#BE185D}
 .bx.note ul{list-style:none;padding-right:2px}
+/* كسور حقيقية وجذر */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span{display:block;padding:0 4px;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}
+.fr>span:last-child{padding-top:1px}
+.sqrt{display:inline-flex;align-items:center;white-space:nowrap}.sqrt>.rad{border-top:1.6px solid currentColor;padding:1px 2px 0;margin-right:1px}
+.sd{display:inline-block;white-space:nowrap;vertical-align:middle}
+.eqc{display:inline}.imp{margin:0 8px;color:#B45309}
+.big .fr>span:first-child,.big .sqrt>.rad{border-color:#fff}
+.big{padding:3px 18px;font-size:18px}
+/* الحل بالأعمدة */
+.sol.cols{display:grid;gap:0;padding:0;direction:rtl;border-top:3px solid #0F766E;overflow:hidden}
+.sol.cols.n2{grid-template-columns:minmax(120px,auto) 1fr}
+.sol.cols.n3{grid-template-columns:minmax(115px,auto) minmax(120px,auto) 1fr}
+.sol.cols>.c{padding:3px 8px 5px;border-left:1px dashed #CBB9F0}
+.sol.cols>.c.w{border-left:0}
+.sol.cols .ch{font-family:'El Messiri','Alexandria',sans-serif;font-weight:700;font-size:12.5px;color:#0F766E;border-bottom:1px solid #D7F0EC;margin:0 -8px 3px;padding:1px 8px;background:#F0FBF9}
+.sol.cols .it{direction:ltr;text-align:right;font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;font-size:13px;color:#2E1065;line-height:1.55;white-space:nowrap}
+.sol.cols .want,.sol.cols .prep{font-size:12.5px;color:#1E1533;line-height:1.55}.sol.cols .want b,.sol.cols .prep b{color:#0F766E}
+.sol.cols .ln{display:flex;align-items:center;gap:6px;padding:2px 0;border-bottom:1px dotted #E7DEF8}
+.sol.cols .ln:last-of-type{border-bottom:0}
+.sol.cols .lt{flex-shrink:0;min-width:46px;text-align:center;font-size:10.5px;font-weight:700;color:#fff;background:#7C3AED;border-radius:5px;padding:0 5px;line-height:1.7}
+.sol.cols .ln:last-of-type .lt{background:#B45309}
+.sol.cols .ln .line{flex:1}
+.sol.cols .line::before{content:''}
+.sol.cols>.ans{grid-column:1/-1;margin:0;padding:3px 10px;border-top:1px solid #E3D8FA;background:#FFFBEE}
+/* خلاصة القوانين والمخطط */
+.bx.law .sym{list-style:none;margin:3px 0 0;padding:0;font-size:12.5px;line-height:1.65}
+.bx.law .sym.cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.bx.law .sym .ltr{font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;color:#3B1378}
+.bx.law .u{direction:ltr;unicode-bidi:isolate;font-weight:700;color:#B45309}
+.bx.law .use{margin:3px 0 0;font-size:12.5px;color:#4C1D95}
+.lawmap{border:1.5px solid #D9C8FF;border-radius:10px;padding:6px 8px 8px;background:#FBF8FF}
+.lawmap .root{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lawmap .rn{font-family:'El Messiri','Alexandria',sans-serif;font-weight:700;font-size:13.5px;color:#3B1378}
+.lawmap .root .f{font-size:18px;color:#fff;background:linear-gradient(135deg,#3B0F7A,#6D28D9);border-bottom:2px solid #F5A623;border-radius:8px;padding:3px 18px}
+.lawmap .root .f .fr>span:first-child,.lawmap .root .f .rad{border-color:#fff}
+.lawmap .rw{font-size:11.5px;color:#6B5B95}
+.lawmap .kids{display:flex;justify-content:center;gap:8px;margin-top:12px;position:relative;padding-top:8px;border-top:2px solid #F5A623}
+.lawmap .kids::before{content:'';position:absolute;top:-14px;left:50%;height:12px;border-left:2px solid #F5A623}
+.lawmap .kid{flex:1;max-width:240px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1px solid #EBD9A8;border-top:3px solid #F5A623;border-radius:8px;padding:4px 6px;position:relative}
+.lawmap .kid::before{content:'';position:absolute;top:-12px;left:50%;height:8px;border-left:2px solid #F5A623}
+.lawmap .kq{font-size:12px;font-weight:700;color:#B45309;text-align:center}
+.lawmap .f{direction:ltr;font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;font-size:15.5px;color:#2E1065;white-space:nowrap}
+.bx.note ol.steps{margin:2px 0 0;padding:0 20px 0 0;font-size:13px;line-height:1.75}
+.bx.note ol.steps li::marker{color:#B45309;font-weight:800}
+.bx.note ul.pw{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9}
+.bx.note ul.pw .ltr{font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;color:#3B1378;margin-left:6px}
+.tb.cv td{text-align:right}
+.sol.cols .ln .line{text-align:right}
+.sol.cols .line,.fr,.fr>span,.sd,.eqc,.sqrt,.lawmap .f,.sol.cols .it{direction:ltr;unicode-bidi:isolate}
+.ltr,.sol .line,.big,.sol.cols .it,.lawmap .f,.tb td.eq{font-family:'Cambria Math','Noto Sans Math','DejaVu Sans',sans-serif!important}
+sup.e{font-size:.68em;vertical-align:.55em;line-height:0;font-weight:700}

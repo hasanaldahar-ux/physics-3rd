@@ -286,7 +286,7 @@
 <ul>
   <li>▪ نعوّض <b>مقدار</b> الشحنتين دون الإشارة، ونحدّد <b>نوع</b> القوة من الإشارات: متشابهتان ← <b>تنافر</b> ، مختلفتان ← <b>تجاذب</b>.</li>
   <li>▪ التحويلات: <span class="ltr">1 cm = 10⁻² m</span> ، <span class="ltr">1 μC = 10⁻⁶ C</span> ، <span class="ltr">1 nC = 10⁻⁹ C</span>.</li>
-  <li>▪ <span class="ltr">F ∝ 1/r²</span>: إذا تضاعف البعد مرتين قلّت القوة إلى الربع، وإذا قلّ البعد إلى النصف زادت القوة أربع مرات.</li>
+  <li>▪ <span class="ltr">F ∝ 1 / r²</span>: إذا تضاعف البعد مرتين قلّت القوة إلى الربع، وإذا قلّ البعد إلى النصف زادت القوة أربع مرات.</li>
 </ul>
 </div>
 <div class="box why" data-lab="اختر"><span class="tag">الجسم A مشحون بشحنة <span class="ltr">2 μC</span> والجسم B بشحنة <span class="ltr">6 μC</span>، فإن القوة الكهربائية المتبادلة بينهما:</span>
@@ -427,14 +427,66 @@
 </div></div>
 
 <h2 class="lesson"><span class="num">★</span>خلاصة قوانين الفصل الأول</h2>
-<table class="t">
-  <tr><th>القانون</th><th>الصيغة</th><th>الوحدات</th></tr>
-  <tr><td>شحنة الجسم وعدد الإلكترونات</td><td class="ltr">q = n e</td><td class="ltr">e = 1.6×10⁻¹⁹ C</td></tr>
-  <tr><td>قانون كولوم</td><td class="ltr">F = k q₁ q₂ / r²</td><td class="ltr">k = 9×10⁹ N·m²/C²</td></tr>
-  <tr><td>حساب البعد</td><td class="ltr">r = √( k q₁ q₂ / F )</td><td class="ltr">m</td></tr>
-  <tr><td>شحنتان متساويتان</td><td class="ltr">q = √( F r² / k )</td><td class="ltr">C</td></tr>
-  <tr><td>مقدار المجال الكهربائي</td><td class="ltr">E = F / q</td><td class="ltr">N/C</td></tr>
-</table>
+<div class="grid2">
+<div class="box law"><span class="tag">قانون · شحنة الجسم</span>
+<div class="big">q = n e</div>
+<ul class="sym"><li><span class="ltr">q</span> : شحنة الجسم <span class="u">(C)</span></li><li><span class="ltr">n</span> : عدد الإلكترونات المفقودة أو المكتسبة (عدد صحيح)</li><li><span class="ltr">e</span> : شحنة الإلكترون <span class="u">1.6×10⁻¹⁹ C</span></li></ul>
+<p class="use">◂ أستعمله عندما يُذكر <b class="k">عدد الإلكترونات</b> في السؤال.</p></div>
+<div class="box law"><span class="tag">قانون · المجال الكهربائي</span>
+<div class="big">E = F / q</div>
+<ul class="sym"><li><span class="ltr">E</span> : المجال الكهربائي <span class="u">(N/C)</span></li><li><span class="ltr">F</span> : القوة المؤثرة في الشحنة <span class="u">(N)</span></li><li><span class="ltr">q</span> : شحنة الاختبار <span class="u">(C)</span></li></ul>
+<p class="use">◂ أستعمله عندما يُذكر <b class="k">المجال</b> أو <span class="ltr">N/C</span> في السؤال.</p></div>
+</div>
+<div class="box law"><span class="tag">قانون · كولوم (القوة بين شحنتين نقطيتين)</span>
+<div class="big">F = k q₁ q₂ / r²</div>
+<ul class="sym cols2"><li><span class="ltr">F</span> : القوة الكهربائية <span class="u">(N)</span></li><li><span class="ltr">q₁ , q₂</span> : مقدارا الشحنتين <span class="u">(C)</span></li><li><span class="ltr">r</span> : البعد بين الشحنتين <span class="u">(m)</span></li><li><span class="ltr">k</span> : ثابت كولوم <span class="u">9×10⁹ N·m²/C²</span></li></ul>
+<p class="use">◂ أستعمله عندما توجد <b class="k">شحنتان</b> وبينهما <b class="k">بعد</b>. الشحنتان المتشابهتان تتنافران، والمختلفتان تتجاذبان، وتُعوَّض الشحنة بمقدارها دون إشارتها.</p></div>
+
+<h2 class="lesson"><span class="num">★</span>مخطط القوانين: القانون الرئيسي وفروعه</h2>
+<div class="lawmap"><div class="root"><span class="rn">قانون كولوم</span><div class="f">F = k q₁ q₂ / r²</div><span class="rw">إذا طُلبت القوة <span class="ltr">F</span></span></div>
+<div class="kids">
+<div class="kid"><span class="kq">إذا طُلب البعد <span class="ltr">r</span></span><div class="f">r = √( k q₁ q₂ / F )</div></div>
+<div class="kid"><span class="kq">إذا طُلبت إحدى الشحنتين <span class="ltr">q₂</span></span><div class="f">q₂ = F r² / k q₁</div></div>
+<div class="kid"><span class="kq">إذا كانت الشحنتان متساويتين وطُلبت <span class="ltr">q</span></span><div class="f">q = √( F r² / k )</div></div>
+</div></div>
+<div class="grid2">
+<div class="lawmap"><div class="root"><span class="rn">المجال الكهربائي</span><div class="f">E = F / q</div><span class="rw">إذا طُلب المجال <span class="ltr">E</span></span></div>
+<div class="kids">
+<div class="kid"><span class="kq">إذا طُلبت القوة <span class="ltr">F</span></span><div class="f">F = q E</div></div>
+<div class="kid"><span class="kq">إذا طُلبت الشحنة <span class="ltr">q</span></span><div class="f">q = F / E</div></div>
+</div></div>
+<div class="lawmap"><div class="root"><span class="rn">شحنة الجسم</span><div class="f">q = n e</div><span class="rw">إذا طُلبت الشحنة <span class="ltr">q</span></span></div>
+<div class="kids">
+<div class="kid"><span class="kq">إذا طُلب عدد الإلكترونات <span class="ltr">n</span></span><div class="f">n = q / e</div></div>
+</div></div>
+</div>
+
+<h2 class="lesson"><span class="num">★</span>طريقة حل المسائل خطوة بخطوة</h2>
+<div class="box note"><span class="tag">الخطوات</span>
+<ol class="steps">
+<li><b>المعطيات:</b> أكتب كل قيمة برمزها ووحدتها، مثل <span class="ltr">q₁ = 2 μC</span> .</li>
+<li><b>التحويلات:</b> أحوّل الشحنة إلى الكولوم <span class="ltr">C</span> والبعد إلى المتر <span class="ltr">m</span> قبل التعويض.</li>
+<li><b>المطلوب:</b> أحدد الرمز المطلوب، ثم أختار القانون من «مخطط القوانين».</li>
+<li><b>القانون:</b> أكتبه بالرموز أولاً، وإذا كان المطلوب داخله أرتّبه حرفياً حتى يصبح المطلوب وحده في الطرف الأيسر.</li>
+<li><b>التعويض:</b> تحت القانون مباشرة، أضع كل رمز بقيمته بين قوسين.</li>
+<li><b>الناتج:</b> أحسب الأعداد مع الأعداد والأسس مع الأسس، ثم أكتب الوحدة، وفي قانون كولوم أذكر نوع القوة (تنافر أو تجاذب).</li>
+</ol></div>
+<div class="grid2">
+<div class="box note"><span class="tag">قواعد الأسس</span>
+<ul class="pw">
+<li><span class="ltr">10<sup>a</sup> × 10<sup>b</sup> = 10<sup>a+b</sup></span> عند الضرب تُجمع الأسس</li>
+<li><span class="ltr"><span class="fr"><span>10<sup>a</sup></span><span>10<sup>b</sup></span></span> = 10<sup>a−b</sup></span> عند القسمة تُطرح الأسس</li>
+<li><span class="ltr">(10<sup>a</sup>)² = 10<sup>2a</sup></span> عند التربيع يُضرب الأس في 2</li>
+<li><span class="ltr">√10<sup>a</sup> = 10<sup>a/2</sup></span> عند الجذر يُقسم الأس على 2، فأجعله زوجياً أولاً: <span class="ltr">3.6×10⁻³ = 36×10⁻⁴</span></li>
+</ul></div>
+<div class="box note"><span class="tag">تحويل الوحدات</span>
+<table class="t cv"><tr><th>الوحدة</th><th>تساوي</th></tr>
+<tr><td>مايكروكولوم <span class="ltr">1 μC</span></td><td><span class="ltr">10⁻⁶ C</span></td></tr>
+<tr><td>نانوكولوم <span class="ltr">1 nC</span></td><td><span class="ltr">10⁻⁹ C</span></td></tr>
+<tr><td>سنتيمتر <span class="ltr">1 cm</span></td><td><span class="ltr">10⁻² m</span></td></tr>
+<tr><td>مليمتر <span class="ltr">1 mm</span></td><td><span class="ltr">10⁻³ m</span></td></tr>
+</table></div>
+</div>
 
 
 <!-- ============ مسائل الفصل وحلولها ============ -->
