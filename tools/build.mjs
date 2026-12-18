@@ -83,6 +83,33 @@ const chip = n => `<div style="display: flex; align-items: center; gap: 12px"><s
 let main = rd('Main.html').replace('assets/cover-bg.png', 'assets/cover-bg.jpg').replace('العام الدراسي 2027', 'الثالث المتوسط، العام الدراسي 2027');
 main = main.replace(/>الجزء الأول</, '>الفصل الأول<').replace(/(<div style="position: absolute; left: 400px; top: 262px;[^>]*>)[\s\S]*?(<\/div>\n<\/div>\n<\/div>)$/, (m, a) => a + '\n' + chip(['1', 'الكهربائية الساكنة']) + '\n<div style="font-weight: 600; font-size: 14px; line-height: 1.6; color: #E9DDFB">الشحنة · طرائق الشحن · الكشاف الكهربائي · قانون كولوم · المجال الكهربائي</div>\n</div>\n</div>\n</div>');
 main = main.replace(/<\/div>\n<\/div>\n?$/, '<span style="position: absolute; right: 146px; top: 95px; font-family: \'Cairo\', sans-serif; font-weight: 600; font-size: 13.4px; line-height: 1.4; color: #EDE4FB">ملزمة الفيزياء · الثالث المتوسط</span>\n</div>\n</div>');
+// الغلاف بهوية مدارس الأمراء الأهلية (بدل صورة الأستاذ واسمه): الشعار من part1/assets/school-logo.png
+{
+  const hasLogo = fs.existsSync(path.join(ROOT, 'part1/assets/school-logo.png'));
+  const lg = (sz) => hasLogo ? `<img src="assets/school-logo.png" alt="شعار مدارس الأمراء الأهلية" style="width: ${sz}px; height: ${sz}px; object-fit: contain">` : `<span style="font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: ${Math.round(sz / 7)}px; color: #6D28D9; text-align: center; line-height: 1.4">شعار<br>المدرسة</span>`;
+  const keep = main.match(/<span aria-hidden="true"[\s\S]*?(?=<span style="position: absolute; right: 146px)/)[0];
+  main = `<div class="pg" data-src="Main.dc.html" data-num="0">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; direction: rtl; background: linear-gradient(160deg, #2A0A5E 0%, #3B0F7A 45%, #5B21B6 100%); position: relative; overflow: hidden; font-family: 'Alexandria', sans-serif; color: #FFFFFF">
+<span style="position: absolute; left: -160px; top: 80px; width: 640px; height: 640px; border-radius: 50%; border: 1px solid rgba(240,185,60,0.18)"></span>
+<span style="position: absolute; left: -90px; top: 150px; width: 500px; height: 500px; border-radius: 50%; border: 1px solid rgba(240,185,60,0.25)"></span>
+<span style="position: absolute; right: -120px; bottom: -140px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(240,185,60,0.16), rgba(240,185,60,0) 70%)"></span>
+<div style="position: absolute; left: 40px; right: 40px; top: 36px; height: 84px; box-sizing: border-box; padding: 0 14px; border-radius: 42px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; gap: 14px">
+<span style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 0 3px #F0B93C">${lg(56)}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: 25px; line-height: 1.2">مدارس الأمراء الأهلية</span><span style="font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 13.4px; line-height: 1.3; color: #EDE4FB">ملزمة الفيزياء · الثالث المتوسط</span></div>
+</div>
+<div style="position: absolute; left: 52px; top: 190px; width: 312px; height: 312px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 0 8px rgba(240,185,60,0.85), 0 0 0 18px rgba(255,255,255,0.08), 0 24px 60px rgba(10,0,40,0.45)">${lg(250)}</div>
+${keep}<svg viewBox="0 0 348 34" style="position: absolute; left: 400px; top: 452px; width: 348px; height: 34px"><path d="M2 17 Q 23 1 44 17 T 87 17 T 130 17 T 173 17 T 216 17 T 259 17 T 302 17 T 346 17" fill="none" stroke="#F0B93C" stroke-width="3" stroke-linecap="round"/></svg>
+<div style="position: absolute; left: 400px; top: 498px; width: 348px; font-weight: 600; font-size: 15px; line-height: 1.8; color: #E9DDFB">شرح مكثّف · أمثلة ومسائل الكتاب · الأسئلة الوزارية الكلامية والمسائل</div>
+<span style="position: absolute; right: 46px; top: 640px; font-weight: 700; font-size: 17px; color: #E9DDFB">العام الدراسي</span>
+<span style="position: absolute; right: 40px; top: 664px; font-weight: 800; font-size: 132px; line-height: 1; direction: ltr; background: linear-gradient(180deg, #FFE08A, #F0B93C 55%, #D08A12); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 10px rgba(20,6,50,0.45))">2027</span>
+<span style="position: absolute; left: 40px; right: 40px; top: 842px; height: 1px; background: linear-gradient(90deg, rgba(240,185,60,0), rgba(240,185,60,0.8), rgba(240,185,60,0))"></span>
+<span style="position: absolute; left: 0; right: 0; top: 858px; text-align: center; font-weight: 600; font-size: 15px; color: #E9DDFB">إعداد</span>
+<span style="position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: 62px; line-height: 1.25; color: #F5C04A; text-shadow: 0 4px 12px rgba(20,6,50,0.45)">مدارس الأمراء الأهلية</span>
+<span style="position: absolute; left: 0; right: 0; top: 968px; display: flex; justify-content: center"><span style="padding: 4px 22px; border-radius: 18px; border: 1.5px solid rgba(240,185,60,0.8); background: rgba(255,255,255,0.07); font-weight: 700; font-size: 16px">قسم العلوم · الفيزياء</span></span>
+<div style="position: absolute; left: 40px; right: 40px; top: 1040px; height: 50px; box-sizing: border-box; padding: 0 22px; border-radius: 25px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px"><span>مكتبة مدارس الامراء الأهلية · البصرة · قضاء الصادق</span><span style="direction: ltr">0770 567 6463</span></div>
+</div>
+</div>`;
+}
 const logo = rd('N1Logo.html');
 let div = rd('Div1.html');
 div = subst(div, [['>الجزء الأول<', '>الثالث المتوسط<'], ['>المتسعات</h1>', '>الكهربائية الساكنة</h1>'], ['>Capacitors<', `>${CH.en}<`]]);
