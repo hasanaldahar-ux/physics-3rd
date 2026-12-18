@@ -1,6 +1,6 @@
 // بناء index.html للملزمة التفاعلية (الثالث المتوسط) من محتوى الملزمة + قالب sharh/app
 // الاستعمال: node tools/build.mjs <ch1.html> <مجلد القالب المستخرج>
-import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright';
+import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright'; import { execFileSync } from 'child_process';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const [SRC, TPL] = process.argv.slice(2);
 const rd = f => fs.readFileSync(path.join(TPL, f), 'utf8');
@@ -72,6 +72,11 @@ const intro = R.pages.slice(0, R.divAt[0]), chap = R.pages.slice(R.divAt[0]);
 intro.forEach((p, i) => { num++; keyOf.push(null); out.push(p.html.replace('data-src=""', `data-src="F${String(i + 1).padStart(2, '0')}.dc.html"`).replace('data-num="0"', `data-num="${num}"`).replace('{{NUM}}', num)); });
 const chapPages = chap.map((p, i) => { num++; const key = 'N1P' + String(i + 1).padStart(2, '0'); p.lessons.forEach(([n, t]) => toc.push([n, t, num])); return { key, num, html: p.html.replace('data-src=""', `data-src="${key}.dc.html"`).replace('data-num="0"', `data-num="${num}"`).replace('{{NUM}}', num), text: p.text }; });
 
+// رمز QR «امسح الرمز» أعلى كل صفحة (كما في القالب): يفتح الصفحة نفسها في موقع الملزمة
+const QRB = 'https://hasanaldahar-ux.github.io/physics-3rd/part1/#';
+const QR = JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools/qr.py'), QRB, ...chapPages.map(p => p.key)], { encoding: 'utf8' }));
+chapPages.forEach(p => { const [d, n] = QR[p.key]; p.html = p.html.replace(/^(<div class="pg"[^>]*>)/, `$1<a class="pgqr" href="${QRB}${p.key}.dc.html" target="_blank" title="شرح الصفحة"><span class="lb"><b>امسح الرمز</b></span><span class="q"><svg viewBox="0 0 ${n} ${n}" class="segno"><path class="qrline" stroke="#2e1a7a" d="${d}"/></svg></span></a>`); });
+
 // صفحات القالب: الغلاف، الشعار، فاصل الفصل، الغلاف الخلفي
 const subst = (s, a) => a.reduce((x, [f, t]) => { if (!x.includes(f)) throw new Error('missing: ' + f.slice(0, 50)); return x.split(f).join(t); }, s);
 const chip = n => `<div style="display: flex; align-items: center; gap: 12px"><span style="width: 29px; height: 29px; flex-shrink: 0; border-radius: 50%; background: #F0B93C; color: #2E1065; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center">${n[0]}</span><span style="font-weight: 700; font-size: 18px; line-height: 1.3">${n[1]}</span></div>`;
@@ -81,9 +86,9 @@ main = main.replace(/<\/div>\n<\/div>\n?$/, '<span style="position: absolute; ri
 const logo = rd('N1Logo.html');
 let div = rd('Div1.html');
 div = subst(div, [['>الجزء الأول<', '>الثالث المتوسط<'], ['>المتسعات</h1>', '>الكهربائية الساكنة</h1>'], ['>Capacitors<', `>${CH.en}<`]]);
-const bankP = chapPages.find(p => p.text.includes('بنك الأسئلة الوزارية')), probP = chapPages.find(p => p.text.includes('المسائل الوزارية المحلولة')), testP = chapPages.find(p => p.text.includes('اختبر نفسك'));
+const bankP = null, testP = null, probP = chapPages.find(p => p.text.includes('مسائل الفصل وحلولها'));
 const row = (n, t, p, hl) => `<div class="toc-row${hl ? ' toc-hl' : ''}" style="height: 38px"><span class="toc-n">${n}</span><span class="toc-t">${t}</span><span class="toc-l"></span><span class="toc-p">${p}</span></div>`;
-const rows = toc.filter(([n]) => /^\d/.test(n)).map(([n, t, p]) => row(n, t, p)).concat([bankP && row('أسئلة', 'بنك الأسئلة الوزارية وأجوبتها', bankP.num, 1), probP && row('مسائل', 'المسائل الوزارية المحلولة', probP.num, 1), testP && row('اختبار', 'اختبر نفسك: نموذج على الفصل', testP.num, 1)].filter(Boolean));
+const rows = toc.filter(([n]) => /^\d/.test(n)).map(([n, t, p]) => row(n, t, p)).concat([bankP && row('أسئلة', 'بنك الأسئلة الوزارية وأجوبتها', bankP.num, 1), probP && row('مسائل', 'مسائل الفصل وحلولها', probP.num, 1), testP && row('اختبار', 'اختبر نفسك: نموذج على الفصل', testP.num, 1)].filter(Boolean));
 div = div.replace(/(<div style="position: absolute; left: 56px; right: 56px; top: 506px; display: flex; flex-direction: column">)[\s\S]*?(\n<\/div>\n<span)/, (m, a, b) => a + '\n' + rows.join('\n') + b);
 let back = rd('Back1.html');
 back = subst(back, [['ملزمة الفيزياء · السادس العلمي · العام الدراسي 2027', 'ملزمة الفيزياء · الثالث المتوسط · العام الدراسي 2027'], ['يضم الجزء الأول', 'يضم هذا الإصدار'], ['يليه الجزء الثاني: الفصول من الخامس إلى التاسع', 'تليه بقية فصول المنهج: من الفصل الثاني إلى التاسع']]);
@@ -99,7 +104,7 @@ L.pages.forEach(s => { const p = chapPages.find(p => p.text.includes(s.at)); if 
 if (miss.length) console.warn('NOT FOUND:', miss);
 
 const topbar = `<body>
-<div class="topbar"><span>فيزياء الثالث المتوسط · الفصل الأول</span><span class="navs"><select id="chsel"><option value="">انتقل إلى…</option><option value="F01.dc.html">مقدّمة الملزمة</option><option value="N1Logo.dc.html">الفصل الأول</option>${bankP ? `<option value="${bankP.key}.dc.html">الأسئلة الوزارية</option>` : ''}${probP ? `<option value="${probP.key}.dc.html">المسائل الوزارية</option>` : ''}</select><select id="tpsel"><option value="">مواضيع الفصل…</option></select></span><small>🔬 = افتح المحاكاة</small></div>\n`;
+<div class="topbar"><span>فيزياء الثالث المتوسط · الفصل الأول</span><span class="navs"><select id="chsel"><option value="">انتقل إلى…</option><option value="N1Logo.dc.html">الفصل الأول</option>${bankP ? `<option value="${bankP.key}.dc.html">الأسئلة الوزارية</option>` : ''}${probP ? `<option value="${probP.key}.dc.html">مسائل الفصل وحلولها</option>` : ''}</select><select id="tpsel"><option value="">مواضيع الفصل…</option></select></span><small>🔬 = افتح المحاكاة</small></div>\n`;
 let tail = rd('tail.html');
 tail = tail.slice(tail.indexOf('<script src="lab3d.js">'));
 tail = tail.replace(/<script src="lab3d.js"><\/script>.*?<script src="sabora-book.js\?v=1215a"><\/script>/, '<script src="phys.js"></script><script src="static.js"></script><script src="book.js"></script><script src="sabora-book.js?v=1215a"></script>');

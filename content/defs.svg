@@ -1,0 +1,21 @@
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13315C"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker>
+    <symbol id="jar" viewBox="0 0 120 170">
+      <rect x="18" y="55" width="84" height="105" rx="14" fill="#eaf3fb" stroke="#13315C" stroke-width="2.2"/>
+      <rect x="45" y="46" width="30" height="14" rx="3" fill="#6b4f2a"/>
+      <ellipse cx="60" cy="14" rx="30" ry="7" fill="#c9a227" stroke="#8a6d12" stroke-width="1.5"/>
+      <rect x="57" y="16" width="6" height="92" fill="#9aa3ad" stroke="#5c6670" stroke-width="1"/>
+      <rect x="20" y="152" width="80" height="6" fill="#13315C" opacity=".25"/>
+    </symbol>
+    <symbol id="leaves-open" viewBox="0 0 120 170">
+      <path d="M60,106 L42,140 L46,142 L61,110 z" fill="#d4af37" stroke="#8a6d12" stroke-width="1"/>
+      <path d="M60,106 L78,140 L74,142 L59,110 z" fill="#d4af37" stroke="#8a6d12" stroke-width="1"/>
+    </symbol>
+    <symbol id="leaves-closed" viewBox="0 0 120 170">
+      <path d="M58,106 L56,144 L60,144 L61,108 z" fill="#d4af37" stroke="#8a6d12" stroke-width="1"/>
+      <path d="M62,106 L64,144 L60,144 L59,108 z" fill="#d4af37" stroke="#8a6d12" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>

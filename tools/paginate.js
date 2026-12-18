@@ -17,7 +17,11 @@ window.BUILD = async function (opt) {
       const out = document.createElement('span'); out.className = 'wzl';
       const hot = grp.filter(g => g.classList.contains('hot')), yrs = grp.filter(g => !g.classList.contains('hot'));
       let h = ' ' + hot.map(g => `<span class="hot">${g.textContent.trim()}</span>`).join('');
-      if (yrs.length) h += '<span class="w0">وزاري</span>' + yrs.map(g => `<span class="y">${g.textContent.trim()}</span>`).join('<span class="d">·</span><wbr>');
+      // «أول 2012» ← «2012 د1» (رموز طريقة الملزمة)، مرتبة حسب السنة
+      const RD = [['أول خاص', 'د1 خاص'], ['ثاني غائبين', 'د2 غائبين'], ['خارج القطر', 'خ'], ['أول', 'د1'], ['ثاني', 'د2'], ['ثالث', 'د3'], ['تمهيدي', 'تمهيدي'], ['نازحين', 'نازحين']];
+      const fmt = t => { const y = (t.match(/\d{4}/) || [''])[0]; let r = t.replace(y, '').trim(); const m = RD.find(([a]) => r === a); return { y, t: y + ' ' + (m ? m[1] : r) }; };
+      const ys = yrs.map(g => fmt(g.textContent.trim())).filter(o => o.y).sort((a, b) => a.y - b.y);
+      if (ys.length) h += '<span class="w0">وزاري</span>' + ys.map(o => `<span class="y">${o.t}</span>`).join('<span class="d">·</span><wbr>');
       out.innerHTML = h; s.parentNode.insertBefore(out, s); grp.forEach(g => g.remove());
     });
   }
@@ -27,7 +31,8 @@ window.BUILD = async function (opt) {
     const tag = el.querySelector(':scope > .tag');
     let lab = LABEL[kind], title = '';
     if (tag) { const t = tag.cloneNode(true); t.querySelectorAll('.wzl').forEach(x => x.remove()); title = t.textContent.trim(); }
-    if (/^نشاط/.test(title)) lab = 'نشاط'; else if (/^سؤال وزاري/.test(title)) { lab = 'سؤال وزاري'; title = title.replace(/^سؤال وزاري:?\s*/, ''); }
+    if (el.dataset.lab) { lab = el.dataset.lab; }
+    else if (/^نشاط/.test(title)) lab = 'نشاط'; else if (/^سؤال وزاري/.test(title)) { lab = 'سؤال وزاري'; title = title.replace(/^سؤال وزاري:?\s*/, ''); }
     else if (/^ماذا يحدث/.test(title)) { lab = 'ماذا يحدث'; title = title.replace(/^ماذا يحدث؟?\s*/, ''); }
     else if (/^مثال محلول/.test(title)) { lab = 'مثال محلول'; title = title.replace(/^مثال محلول\s*/, ''); }
     else if (/^(تعريف|علّل|ملاحظة)$/.test(title)) title = '';
@@ -65,6 +70,7 @@ window.BUILD = async function (opt) {
         if (/^فهرس/.test(t)) { head = null; return; }
         if (/^الفصل الأول/.test(t)) { head = [chLabel, chTitle]; blocks.push({ div: true }); return; }
         if (/^مقدّمة/.test(t)) { head = ['مقدمة', 'مقدّمة الملزمة']; return; }
+        if (/^مسائل الفصل/.test(t)) { head = [chLabel, 'مسائل الفصل وحلولها']; blocks.push({ el: $(`<div class="kn big"><span>مسائل</span><span>${t}</span></div>`), brk: true, keep: true, head, bank: t }); return; }
         head = [chLabel, /^بنك/.test(t) ? 'الأسئلة الوزارية' : /^المسائل/.test(t) ? 'المسائل الوزارية' : /^اختبر/.test(t) ? 'اختبر نفسك' : head ? head[1] : chTitle];
                 blocks.push({ el: $(`<div class="kn big"><span>${/^بنك/.test(t) ? 'أسئلة' : /^المسائل/.test(t) ? 'مسائل' : '★'}</span><span>${t}</span></div>`), brk: true, keep: true, head, bank: t });
         return;
