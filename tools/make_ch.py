@@ -27,6 +27,10 @@ def years(pat, ch=None):
     used.update(hit)
     return sorted({rows[i]['r'] for i in hit}, key=rk)
 def chips(ys): return ''.join(f'<span class="wz">{y}</span>' for y in ys)
+if '⟦PROBLEMS⟧' in src:
+    sys.path.insert(0, f'{R}/tools'); import importlib, probgen
+    pm = importlib.import_module(f'probs_ch{N}')
+    src = src.replace('⟦PROBLEMS⟧', probgen.build(pm.SPEC, [(i, r) for i, r in enumerate(rows) if r['ch'] == N], used.add))
 src = re.sub(r'⟦Y(\d)?:([^⟧]*)⟧', lambda m: '<p class="wzq">' + chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)) + '</p>', src)
 src = re.sub(r'⟦YS(\d)?:([^⟧]*)⟧', lambda m: chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)), src)
 # مراجع نصية مثل {{X:...}} للاستبعاد الصريح (أسئلة مكررة النص تُحسب مغطاة)
@@ -42,7 +46,7 @@ def prob(m):
         if k == 'l': d.setdefault('l', []).append(v)
         else: d[k] = v
     cnt[0] += 1
-    ys = chips(years(d['y'])) if 'y' in d else ''
+    ys = chips(years(d['y'])) if 'y' in d else chips(sorted(d['yr'].split(','), key=rk)) if 'yr' in d else ''
     head = f'<div class="box ex" data-lab="مسألة {cnt[0]}"><span class="tag"></span><p class="q">{d["q"]}</p>' + (f'<p class="wzq">{ys}</p>' if ys else '')
     if 'ref' in d: return head + f'<p class="ref">{d["ref"]}</p></div>'
     sol = f'<div class="st"><b>المعطيات:</b> <span class="ltr">{d["giv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
@@ -54,6 +58,7 @@ src = re.sub(r'<!--PROB(.*?)-->', prob, src, flags=re.S)
 html = src.replace('{{DEFS}}', defs)
 sys.path.insert(0, f'{R}/tools'); from mathfmt import fmt_inline, sol_cols, sup_tags
 html = sup_tags(sol_cols(fmt_inline(html)))
+html = re.sub(r'\b([RVI])_(eq|R)\b', r'\1<sub>\2</sub>', html)
 assert '{{' not in html, re.findall(r'\{\{[^}]*\}\}', html)
 open(f'{R}/content/ch{N}.html', 'w', encoding='utf-8').write(html)
 miss = [r for i, r in enumerate(rows) if r['ch'] == N and i not in used]

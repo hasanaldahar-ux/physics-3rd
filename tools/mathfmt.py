@@ -27,6 +27,16 @@ def side(s):
     if m: return side(m.group(1)) + f'<span class="sqrt">√<span class="rad">{side(m.group(2))}</span></span>' + side(m.group(3)) if m.group(1).strip() or m.group(3).strip() else f'<span class="sqrt">√<span class="rad">{side(m.group(2))}</span></span>'
     i = _top_slash(s)
     if i < 0: return s
+    # مجموع كسور: 1 / 3 + 1 / 6 ← كل حدّ كسر مستقل
+    d, cuts = 0, []
+    for k in range(len(s) - 2):
+        ch = s[k]; d += ch in '(['; d -= ch in ')]'
+        if d == 0 and s[k:k + 3] in (' + ', ' − '): cuts.append(k)
+    if cuts:
+        parts, prev = [], 0
+        for k in cuts: parts += [s[prev:k], s[k + 1]]; prev = k + 3
+        parts.append(s[prev:])
+        return ''.join(f' {p} ' if j % 2 else side(p) for j, p in enumerate(parts))
     return f'<span class="fr"><span>{side(_strip(s[:i]))}</span><span>{side(_strip(s[i + 3:]))}</span></span>'
 
 def expr(s):
@@ -76,10 +86,31 @@ def sol_cols(html):
                 elif lab == 'المطلوب': want = inner
             elif 'line' in cls: lines.append(''.join(str(x) for x in ch.contents))
             else: rest.append(str(ch))
-        n = len(lines); tags = ['القانون'] + ['التعويض'] * max(0, n - 2) + (['الناتج'] if n > 1 else [])
-        if n == 2: tags = ['القانون', 'التعويض والناتج']
+        def lab(n):
+            tags = ['القانون'] + ['التعويض'] * max(0, n - 2) + (['الناتج'] if n > 1 else [])
+            return ['القانون', 'التعويض والناتج'] if n == 2 else tags
         work = (f'<div class="want"><b>المطلوب:</b> {want}</div>' if want else '') + (f'<div class="prep"><b>التهيئة:</b> {prep}</div>' if prep else '')
-        work += ''.join(f'<div class="ln"><span class="lt">{t}</span><div class="line">{l}</div></div>' for t, l in zip(tags, lines))
+        # أجزاء المسألة: سطر يبدأ بـ § عنوانُ جزء، وتُرقَّم سطور كل جزء (القانون/التعويض/الناتج) مستقلة
+        groups, cur = [], [None, []]
+        for l in lines:
+            if l.lstrip().startswith('§'):
+                if cur[1] or cur[0]: groups.append(cur)
+                cur = [l.lstrip()[1:].strip(), []]
+            else: cur[1].append(l)
+        groups.append(cur)
+        multi = len(groups) > 1
+        if multi: work += f'<div class="gs n{min(len(groups), 3)}">'
+        for g, ls in groups:
+            if multi: work += '<div class="g">'
+            if g: work += f'<div class="pt">{g}</div>'
+            norm = [l for l in ls if not l.lstrip()[:1] in '•✓']; tg = iter(lab(len(norm)))
+            for l in ls:
+                c = l.lstrip()[:1]
+                if c == '•': work += f'<div class="ln"><span class="lt">لكل مقاومة</span><div class="line">{l.lstrip()[1:].strip()}</div></div>'
+                elif c == '✓': work += f'<div class="ck">✓ {l.lstrip()[1:].strip()}</div>'
+                else: work += f'<div class="ln"><span class="lt">{next(tg)}</span><div class="line">{l}</div></div>'
+            if multi: work += '</div>'
+        if multi: work += '</div>'
         cols = [_cell('المعطيات', giv)] + ([_cell('التحويلات', cnv)] if cnv else []) + [f'<div class="c w"><div class="ch">الحل</div>{work}</div>']
         new = f'<div class="sol cols n{len(cols)}">' + ''.join(cols) + ''.join(rest) + '</div>'
         out.append(html[pos:m.start()]); out.append(new); pos = end

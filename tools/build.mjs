@@ -136,8 +136,8 @@ perCh.forEach(({ C, divNum, toc, pages }) => {
   if (C.title.length > 12) div = div.replace('font-size: 68px; line-height: 1.2; color: #FFFFFF; white-space: nowrap">' + C.title, 'font-size: 50px; line-height: 1.2; color: #FFFFFF; white-space: nowrap">' + C.title);
   const probP = pages.find(p => p.text.includes('مسائل الفصل وحلولها'));
   let rows = toc.filter(([n]) => /^\d/.test(n)).map(([n, t, p]) => row(n, t, p));
-  if (probP) rows.push(row('مسائل', 'مسائل الفصل وحلولها', probP.num, 1));
   const sum = toc.find(([n, t]) => /^خلاصة/.test(t)); if (sum) rows.push(row('★', sum[1], sum[2], 1));
+  if (probP) rows.push(row('مسائل', 'مسائل الفصل وحلولها', probP.num, 1));
   if (rows.length > 14) div = div.replace('top: 506px; display: flex; flex-direction: column">', 'top: 506px; display: flex; flex-direction: column; zoom: ' + (14 / rows.length).toFixed(3) + '">');
   div = div.replace(/(<div style="position: absolute; left: 56px; right: 56px; top: 506px; display: flex; flex-direction: column[^>]*>)[\s\S]*?(\n<\/div>\n<span)/, (m, a, b) => a + '\n' + rows.join('\n') + b);
   divs[C.n] = { html: div, probP };
