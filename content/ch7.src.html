@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الفصل السابع – المحولة ونقل الطاقة</title></head>
+<body>
+{{DEFS}}
+<section class="pb">
+<h1 class="chap">الفصل السابع: المحولة ونقل الطاقة الكهربائية</h1>
+
+<!-- ============ 7-1 ============ -->
+<h2 class="lesson"><span class="num">7-1</span>المحولة الكهربائية Transformer</h2>
+<div class="box def"><span class="tag">تعريف · وزاري مكرر</span>
+<p><b>المحولة الكهربائية:</b> جهاز يعمل على <b class="k">رفع الفولطية المتناوبة أو خفضها</b> (أي تغيير مقدار الفولطية المتناوبة إلى مقدار آخر)، فيقلّ التيار أو يزداد تبعاً لذلك.</p>
+<p><b>أساس (مبدأ) عملها:</b> <b class="k">الحث المتبادل بين ملفين</b>: التيار المتناوب في الملف الابتدائي يولّد مجالاً مغناطيسياً متغيراً يخترق الملف الثانوي فيحثّ فيه فولطية متناوبة.</p>
+⟦Y:(عرف\|المحولة الكهربائية|(أساس|مبدأ عمل)\|.{0,4}(عمل )?المحولة|^اختر\|المحولة الكهربائية جهاز يعمل على)⟧
+</div>
+<div class="grid2" style="align-items:center">
+<div class="box note"><span class="tag">تركيبها</span>
+<ol><li><b>قلب من الحديد المطاوع</b> على شكل صفائح رقيقة معزولة ومكبوسة.</li><li><b>الملف الابتدائي</b> (عدد لفاته <span class="ltr">N₁</span>) يُربط بمصدر الفولطية المتناوبة.</li><li><b>الملف الثانوي</b> (عدد لفاته <span class="ltr">N₂</span>) يُربط بالحمل.</li></ol>
+<p class="use">◂ اختر: المحولة جهاز يعمل على <b>التيار المتناوب</b> فقط.</p></div>
+<div class="fig"><svg viewBox="0 0 230 150" width="220" height="145" font-family="DejaVu Sans" font-size="12" font-weight="700">
+<rect x="50" y="20" width="130" height="110" fill="none" stroke="#9AA3AE" stroke-width="18"/>
+<g stroke="#C26A3A" stroke-width="4"><path d="M38 45 h24 M38 58 h24 M38 71 h24 M38 84 h24 M38 97 h24"/></g>
+<g stroke="#13315C" stroke-width="4"><path d="M168 40 h24 M168 50 h24 M168 60 h24 M168 70 h24 M168 80 h24 M168 90 h24 M168 100 h24 M168 110 h24"/></g>
+<text x="4" y="76">V₁ , N₁</text><text x="196" y="76">N₂</text><text x="78" y="146">قلب حديد مطاوع</text><text x="22" y="135" fill="#C26A3A">ابتدائي</text><text x="170" y="135" fill="#13315C">ثانوي</text></svg>
+<div class="cap">الشكل (1) تركيب المحولة</div></div>
+</div>
+<div class="box why" data-lab="علّل"><span class="tag">تحتاج المحولة الكهربائية لاشتغالها إلى تيار متناوب (تُعدّ جهازاً من أجهزة التيار المتناوب ولا تعمل على التيار المستمر). <span class="wz hot">★ مكرر</span></span>
+⟦Y:^علل\|(تحتاج المحولة|تعد المحولة)⟧
+<p class="ans">لأن عملها يعتمد على <b class="k">الحث المتبادل</b> الذي يحتاج <b>مجالاً مغناطيسياً متغيراً</b>؛ فالتيار المتناوب في الملف الابتدائي يحدث تغيراً في خطوط المجال المغناطيسي داخل القلب فيتولد تيار محتث في الثانوي، أما التيار المستمر فمجاله ثابت فلا يحثّ فولطية في الثانوي.</p></div>
+<div class="box why" data-lab="نشاط"><span class="tag">وضّح بنشاط توليد تيار محتث في ملف (بالحث المتبادل).</span>
+⟦Y:^نشاط\|.{0,15}توليد تيار محتث في ملف⟧
+<p class="ans"><b>الأدوات:</b> ملف بشكل أسطوانة مجوفة، ملف حلقي (صغير) موصول بمصباح، مصدر فولطية متناوبة، مفتاح، ساق من الحديد المطاوع.<br><b>الخطوات:</b> ① نربط الملف الأسطواني بالمصدر المتناوب، ونضع الملف الحلقي حوله أو قريباً منه. ② نغلق المفتاح فيتوهج المصباح. ③ نُدخل ساق الحديد في جوف الملف فيزداد التوهج. ④ عند استعمال مصدر مستمر لا يتوهج المصباح.<br><b>الاستنتاج:</b> التيار المتناوب في الملف الأول يولّد مجالاً متغيراً <b class="k">يحثّ تياراً في الملف الثاني</b> (الحث المتبادل)، وهو أساس عمل المحولة.</p></div>
+
+<!-- ============ 7-2 ============ -->
+<h2 class="lesson"><span class="num">7-2</span>نسبة التحويل وأنواع المحولات</h2>
+<div class="box law"><span class="tag">قانون · المحولة</span>
+<div class="big">V₂ / V₁ = N₂ / N₁</div>
+<ul class="sym cols2"><li><span class="ltr">V₁ , V₂</span> : فولطية الابتدائي والثانوي <span class="u">(V)</span></li><li><span class="ltr">N₁ , N₂</span> : عدد لفات الابتدائي والثانوي</li><li><b>نسبة التحويل</b> = <span class="ltr">N₂ / N₁</span></li><li>في المحولة المثالية: <span class="ltr">I₁ / I₂ = N₂ / N₁</span></li></ul></div>
+<div class="box note"><span class="tag">أنواع المحولات · وزاري مكرر</span>
+⟦Y:(أنواع المحولات|(بماذا|بماذا تختلف)\|.{0,6}المحولة الرافعة|^املأ\|(تكون المحولة رافعة|في المحولة إذا كانت نسبة التحويل)|^(اختر|صح/خطأ)\|إذا كانت نسبة التحويل|^اختر\|(في المحولة الرافعة|المحولة الكهربائية الرافعة))⟧
+<table class="t"><tr><th>وجه المقارنة</th><th>المحولة الرافعة للفولطية</th><th>المحولة الخافضة للفولطية</th></tr>
+<tr><td>عدد اللفات</td><td><span class="ltr">N₂ &gt; N₁</span> (لفات الابتدائي <b>أقل</b>)</td><td><span class="ltr">N₂ &lt; N₁</span></td></tr>
+<tr><td>الفولطية</td><td><span class="ltr">V₂ &gt; V₁</span></td><td><span class="ltr">V₂ &lt; V₁</span></td></tr>
+<tr><td>التيار</td><td><b>خافضة للتيار</b> <span class="ltr">I₂ &lt; I₁</span></td><td>رافعة للتيار <span class="ltr">I₂ &gt; I₁</span></td></tr>
+<tr><td>نسبة التحويل</td><td><b class="k">أكبر من واحد</b></td><td>أصغر من واحد</td></tr></table>
+<p class="use">◂ «إذا كانت نسبة التحويل في المحولة <span class="ltr">N₂ / N₁</span> أكبر من واحد فإن المحولة تكون رافعة للفولطية» ⟸ <b class="k">صحيحة</b>. &nbsp;◂ المحولة الرافعة للفولطية تكون في الوقت نفسه <b>خافضة للتيار</b>.</p></div>
+<div class="box why" data-lab="اختر"><span class="tag">النسبة بين فولطية الثانوي وفولطية الابتدائي في المحولة لا تعتمد على:</span>
+⟦Y:^اختر\|النسبة بين فولطية الثانوي⟧
+<p class="ch">(a) نسبة عدد اللفات &nbsp; (b) مقاومة أسلاك الملفين ✓ &nbsp; (c) الفولطية الخارجة من الابتدائي</p></div>
+<div class="box why" data-lab="اختر"><span class="tag">محولة مثالية عدد لفات ابتدائيها 1600 وثانويها 400 والتيار في ابتدائيها 10 A فإن تيار الثانوي يساوي: (160 ، 80 ، 40) A</span>
+⟦Y:^اختر\|محولة مثالية Np=1600⟧
+<p class="ans"><span class="ltr">I₂ = (I₁ N₁) / N₂ = (10 × 1600) / 400 = 40 A</span> ✓</p></div>
+<div class="box why" data-lab="ما الفائدة"><span class="tag">في أي المجالات تُستعمل المحولة الخافضة للفولطية والمحولة الرافعة؟ وما نوع المحولة المستعملة عند محطة الإرسال ونهاية خطوط النقل؟</span>
+⟦Y:(في أي( المجالات)?\|.{0,25}المحولة|الفائدة\|.{0,15}المحولة (الكهربائية )?الخافضة|^ما نوع\|المحولة الكهربائية المستعملة)⟧
+<p class="ans">▪ <b>الخافضة:</b> في البيوت في جهاز التسجيل والمذياع وشاحنة الموبايل وبعض الثلاجات وفي <b>اللحام</b>، وفي <b>نهاية خطوط نقل القدرة</b> قرب المستهلك (قبل دخولها المصنع أو المدينة).<br>▪ <b>الرافعة:</b> عند <b>محطة الإرسال (التوليد)</b> لرفع الفولطية قبل نقلها، وفي جهاز التلفاز (أنبوب الصورة) وأجهزة الأشعة.</p></div>
+
+<!-- ============ 7-3 ============ -->
+<h2 class="lesson"><span class="num">7-3</span>القدرة والكفاءة وخسائر المحولة</h2>
+<div class="box law"><span class="tag">قانون · كفاءة المحولة</span>
+<div class="big">η = (P₂ / P₁) × 100%</div>
+<ul class="sym cols2"><li><span class="ltr">P₁</span> : القدرة الداخلة <span class="ltr">(I₁ V₁)</span> <span class="u">(W)</span></li><li><span class="ltr">P₂</span> : القدرة الخارجة <span class="ltr">(I₂ V₂)</span> <span class="u">(W)</span></li><li>الخسائر = <span class="ltr">P₁ − P₂</span></li><li>المحولة المثالية: <span class="ltr">η = 100%</span> و <span class="ltr">P₁ = P₂</span></li></ul></div>
+<div class="box note"><span class="tag">أنواع خسائر القدرة في المحولة · وزاري مكرر جداً</span>
+⟦Y:(خسائر|الخسائر).{0,25}(المحولة)|^اذكر\|نوع(ا|ان) (من )?خسائر|^هناك\|نوعان من خسائر⟧
+<ol><li><b>خسارة حرارية</b> ناتجة عن <b>مقاومة أسلاك الملفين</b>، وتُقلَّل بصنع الأسلاك من مادة ذات مقاومة صغيرة كالنحاس.</li>
+<li><b>خسارة التيارات الدوامة</b> في القلب الحديدي، وتُقلَّل بصنع القلب من صفائح رقيقة معزولة ومكبوسة.</li></ol>
+<p class="use">◂ وتوجد خسائر أخرى أقل: التخلّف المغناطيسي، وتسرّب خطوط المجال.</p></div>
+<div class="box def"><span class="tag">تعريف · وزاري</span>
+<p><b>التيارات الدوامة:</b> تيارات محتثة تنشأ داخل <b>القلب الحديدي</b> في المحولة بسبب التغير الحاصل في خطوط المجال المغناطيسي خلاله، فتُظهر طاقة حرارية في القلب وتضيع جزءاً من القدرة.</p>
+⟦Y:(عرف|المقصود)\|التيارات الدوامة|(اشرح|وضح|ما سبب)\|.{0,6}(خسارة|الخسارة|الخسائر).{0,15}التيارات الدوامة|(التقليل|التخلص) من (خسائر|الخسائر)?.{0,15}التيارات الدوامة⟧
+</div>
+<div class="box why" data-lab="علّل"><span class="tag">يُصنع قلب المحولة بشكل صفائح من الحديد المطاوع رقيقة ومعزولة عن بعضها ومكبوسة كبساً شديداً. <span class="wz hot">★ مكرر</span></span>
+⟦Y:^علل\|يصنع قلب المحولة⟧
+<p class="ans">لتقليل الخسائر الناتجة عن <b class="k">التيارات الدوامة</b> (بزيادة مقاومة مسار هذه التيارات في القلب) فتقل الخسارة الحرارية فيه.</p></div>
+<div class="box why" data-lab="علّل"><span class="tag">تُصنع أسلاك ملفي المحولة الكهربائية من مادة ذات مقاومة صغيرة المقدار مثل النحاس.</span>
+⟦Y:^علل\|تصنع أسلاك ملفي المحولة⟧
+<p class="ans">لتقليل خسارة القدرة بشكل <b class="k">حرارة</b> في الأسلاك (الخسارة الناتجة عن مقاومة الملفين).</p></div>
+
+<!-- ============ 7-4 ============ -->
+<h2 class="lesson"><span class="num">7-4</span>نقل الطاقة الكهربائية إلى مسافات بعيدة</h2>
+<div class="box note"><span class="tag">كيف تُنقل الطاقة؟ ولماذا؟ · وزاري مكرر</span>
+⟦Y:(تنقل الطاقة الكهربائية|نقل الطاقة الكهربائية|نقل القدرة الكهربائية)⟧
+<div class="grid2" style="align-items:center">
+<ol><li>تُرفع الفولطية عند محطة التوليد بـ<b>محولات رافعة</b> فيصبح التيار <b>واطئاً</b>.</li><li>تُنقل الطاقة في الأسلاك الطويلة <b class="k">بفولطية عالية وتيار واطئ</b>.</li><li>تُخفض الفولطية قرب المستهلك بـ<b>محولات خافضة</b>.</li></ol>
+<div class="fig"><svg viewBox="0 0 240 90" width="230" height="86" font-family="DejaVu Sans" font-size="11" font-weight="700">
+<rect x="5" y="30" width="44" height="30" rx="4" fill="#13315C"/><text x="10" y="50" fill="#fff">محطة</text>
+<rect x="62" y="30" width="34" height="30" rx="4" fill="#C9A227"/><text x="66" y="50" fill="#13315C">رافعة</text>
+<path d="M96 45 H150" stroke="#B3261E" stroke-width="3" stroke-dasharray="6 3"/><text x="98" y="30" fill="#B3261E">V عالية، I واطئ</text>
+<rect x="150" y="30" width="34" height="30" rx="4" fill="#C9A227"/><text x="152" y="50" fill="#13315C">خافضة</text>
+<rect x="196" y="30" width="40" height="30" rx="4" fill="#3B1378"/><text x="200" y="50" fill="#fff">منازل</text></svg>
+<div class="cap">الشكل (2) نقل الطاقة الكهربائية</div></div>
+</div>
+<p class="ans"><b>السبب (الفائدة الاقتصادية):</b> لتقليل <b class="k">الخسارة في القدرة</b> في أسلاك النقل الطويلة بسبب مقاومتها، لأن الخسارة الحرارية تزداد كثيراً بزيادة التيار <span class="ltr">(P = I² R)</span> .<br>◂ اختر: تُنقل <b>بفولطية عالية وتيار واطئ</b>. &nbsp;◂ صحّح: «تُنقل بفولطية عالية وتيار عالٍ» ⟸ <b>خطأ</b>، والصواب: تيار <b>واطئ</b>.</p></div>
+
+<!-- ============ خلاصة ============ -->
+<h2 class="lesson"><span class="num">★</span>خلاصة قوانين الفصل السابع</h2>
+<div class="grid2">
+<div class="box law"><span class="tag">قانون · الفولطية واللفات</span>
+<div class="big">V₂ / V₁ = N₂ / N₁</div>
+<p class="use">◂ أستعمله عندما تُذكر <b class="k">الفولطية وعدد اللفات</b>.</p></div>
+<div class="box law"><span class="tag">قانون · التيار (مثالية)</span>
+<div class="big">I₁ / I₂ = N₂ / N₁</div>
+<p class="use">◂ عندما تكون المحولة <b class="k">مثالية</b> (كفاءتها 100%) ويُطلب التيار.</p></div>
+<div class="box law"><span class="tag">قانون · القدرة</span>
+<div class="big">P₁ = I₁ V₁</div>
+<p class="use">◂ في المثالية <span class="ltr">P₁ = P₂</span> ، أي <span class="ltr">I₁ V₁ = I₂ V₂</span> .</p></div>
+<div class="box law"><span class="tag">قانون · الكفاءة</span>
+<div class="big">η = (P₂ / P₁) × 100%</div>
+<p class="use">◂ عندما تُذكر <b class="k">الخسائر أو الكفاءة</b>.</p></div>
+</div>
+<h2 class="lesson"><span class="num">★</span>مخطط القوانين: القانون الرئيسي وفروعه</h2>
+<div class="lawmap"><div class="root"><span class="rn">قانون المحولة</span><div class="f">V₂ / V₁ = N₂ / N₁</div><span class="rw">إذا طُلبت الفولطية أو اللفات</span></div>
+<div class="kids">
+<div class="kid"><span class="kq">إذا طُلبت <span class="ltr">V₂</span></span><div class="f">V₂ = (V₁ N₂) / N₁</div></div>
+<div class="kid"><span class="kq">إذا طُلب <span class="ltr">N₂</span></span><div class="f">N₂ = (N₁ V₂) / V₁</div></div>
+<div class="kid"><span class="kq">إذا طُلب <span class="ltr">N₁</span></span><div class="f">N₁ = (N₂ V₁) / V₂</div></div>
+<div class="kid"><span class="kq">إذا طُلب التيار (مثالية)</span><div class="f">I₁ = (I₂ N₂) / N₁</div></div>
+</div></div>
+<div class="lawmap"><div class="root"><span class="rn">الكفاءة</span><div class="f">η = P₂ / P₁</div><span class="rw">إذا طُلبت الكفاءة</span></div>
+<div class="kids">
+<div class="kid"><span class="kq">إذا طُلبت القدرة الداخلة</span><div class="f">P₁ = P₂ / η</div></div>
+<div class="kid"><span class="kq">إذا طُلبت القدرة الخارجة</span><div class="f">P₂ = η P₁</div></div>
+<div class="kid"><span class="kq">إذا أُعطيت الخسائر</span><div class="f">P₂ = P₁ − الخسائر</div></div>
+</div></div>
+<div class="box note"><span class="tag">طريقة حل مسائل المحولة</span>
+<ol class="steps"><li>أكتب المعطيات بالرموز: <span class="ltr">V₁ , V₂ , N₁ , N₂ , I₁ , I₂ , P₁ , P₂ , η</span> . الابتدائي (1) يُربط بالمصدر، والثانوي (2) يُربط بالحمل.</li>
+<li><b>نوع المحولة:</b> أقارن <span class="ltr">V₂</span> بـ <span class="ltr">V₁</span> (أو <span class="ltr">N₂</span> بـ <span class="ltr">N₁</span>): إذا كانت أكبر فهي <b>رافعة</b>، وإذا كانت أصغر فهي <b>خافضة</b>، وأذكر السبب.</li>
+<li><b>المجهول:</b> أكتب القانون ثم أرتّبه حرفياً ثم أعوّض. وأكتب نسبة التحويل كسراً مثل <span class="ltr">1 / 20</span> .</li>
+<li><b>الكفاءة:</b> أحوّل النسبة المئوية إلى عدد عشري عند القسمة <span class="ltr">(80% = 0.8)</span> .</li></ol></div>
+
+<h1 class="chap">مسائل الفصل وحلولها</h1>
+⟦PROBLEMS⟧
+</section>
+</body></html>

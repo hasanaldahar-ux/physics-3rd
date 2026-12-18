@@ -188,3 +188,66 @@ def power(given, steps, t=None, price=None):
     ans = ' ، '.join(r.replace('Wk', 'W').replace('cost', 'الكلفة') for r in res)
     L = [l.replace('Wk ', 'W ').replace('cost ', 'الكلفة ') if not l.startswith('§') else l for l in L]
     return giv, cnv, want, L, ans
+
+# ── المحولة الكهربائية (الفصل السابع) ──
+from fractions import Fraction
+def fr(x):
+    q = Fraction(x).limit_denominator(1000)
+    return f(q.numerator) if q.denominator == 1 else f'{q.numerator} / {q.denominator}'
+TU = {'V1': ('V₁', 'V'), 'V2': ('V₂', 'V'), 'N1': ('N₁', 'لفة'), 'N2': ('N₂', 'لفة'), 'I1': ('I₁', 'A'), 'I2': ('I₂', 'A'),
+      'P1': ('P₁', 'W'), 'P2': ('P₂', 'W'), 'loss': ('الخسائر', 'W'), 'eta': ('η', '%'), 'r': ('N₂ / N₁', ''), 'P': ('P', 'W'), 'V': ('V', 'V'), 'I': ('I', 'A')}
+def trans(given, steps, kw=False):
+    k = dict(given); giv = []
+    for n, v in given.items():
+        s, u = TU[n]
+        if n == 'r': giv.append(f'N₂ / N₁ = {fr(v)}')
+        elif n == 'eta': giv.append(f'η = {f(v * 100)} %')
+        elif kw and n in ('P1', 'P2'): giv.append(f'{s} = {f(v / 1000)} kW')
+        else: giv.append(f'{s} = {f(v)} {u}')
+    L, res, want = [], [], []; N = '①②③④⑤⑥'
+    def W(x): return f(x / 1000) if kw else f(x)
+    PU = 'kW' if kw else 'W'
+    def add(title, lines, out):
+        L.append(f'§ {N[len(res)]} {title}'); L.extend(lines); res.append(out); want.append(title)
+    for st in steps:
+        if st == 'r':
+            k['r'] = k['N2'] / k['N1'] if 'N1' in k and 'N2' in k else k['V2'] / k['V1']
+            src = ('N₂ / N₁', f'{f(k["N2"])} / {f(k["N1"])}') if 'N1' in k and 'N2' in k else ('V₂ / V₁', f'{f(k["V2"])} / {f(k["V1"])}')
+            add('نسبة التحويل', [f'نسبة التحويل = {src[0]}', f'نسبة التحويل = {src[1]}', f'نسبة التحويل = {fr(k["r"])}'], f'نسبة التحويل = {fr(k["r"])}')
+        elif st == 'type':
+            up = k['V2'] > k['V1'] if 'V1' in k and 'V2' in k else k['N2'] > k['N1'] if 'N1' in k and 'N2' in k else k['r'] > 1
+            why = ('V₂ > V₁' if up else 'V₂ < V₁') if 'V1' in k and 'V2' in k else ('N₂ > N₁' if up else 'N₂ < N₁') if 'N1' in k and 'N2' in k else ('نسبة التحويل > 1' if up else 'نسبة التحويل < 1')
+            t = 'رافعة للفولطية' if up else 'خافضة للفولطية'
+            L.append(f'§ {N[len(res)]} نوع المحولة'); L.append(f'◂ {why} ⟸ المحولة {t}'); res.append(f'المحولة {t}'); want.append('نوع المحولة')
+        elif st == 'N2': k['N2'] = k['N1'] * k['V2'] / k['V1']; add('عدد لفات الثانوي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₂ = (N₁ V₂) / V₁', f'N₂ = ({f(k["N1"])} × {f(k["V2"])}) / {f(k["V1"])}', f'N₂ = {f(k["N2"])} لفة'], f'N₂ = {f(k["N2"])} لفة')
+        elif st == 'N1': k['N1'] = k['N2'] * k['V1'] / k['V2']; add('عدد لفات الابتدائي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₁ = (N₂ V₁) / V₂', f'N₁ = ({f(k["N2"])} × {f(k["V1"])}) / {f(k["V2"])}', f'N₁ = {f(k["N1"])} لفة'], f'N₁ = {f(k["N1"])} لفة')
+        elif st == 'V2':
+            if 'N1' in k and 'N2' in k: k['V2'] = k['V1'] * k['N2'] / k['N1']; ls = ['V₂ / V₁ = N₂ / N₁  ⟹  V₂ = (V₁ N₂) / N₁', f'V₂ = ({f(k["V1"])} × {f(k["N2"])}) / {f(k["N1"])}']
+            else: k['V2'] = k['V1'] * k['r']; ls = ['V₂ / V₁ = N₂ / N₁  ⟹  V₂ = V₁ × نسبة التحويل', f'V₂ = {f(k["V1"])} × {fr(k["r"])}']
+            add('فولطية الثانوي', ls + [f'V₂ = {f(k["V2"])} V'], f'V₂ = {f(k["V2"])} V')
+        elif st == 'V1':
+            if 'N1' in k and 'N2' in k: k['V1'] = k['V2'] * k['N1'] / k['N2']; ls = ['V₁ / V₂ = N₁ / N₂  ⟹  V₁ = (V₂ N₁) / N₂', f'V₁ = ({f(k["V2"])} × {f(k["N1"])}) / {f(k["N2"])}']
+            else: k['V1'] = k['V2'] / k['r']; ls = ['V₂ / V₁ = N₂ / N₁  ⟹  V₁ = V₂ / نسبة التحويل', f'V₁ = {f(k["V2"])} / ({fr(k["r"])})']
+            add('فولطية الابتدائي', ls + [f'V₁ = {f(k["V1"])} V'], f'V₁ = {f(k["V1"])} V')
+        elif st == 'I1':
+            if 'N1' in k and 'N2' in k: k['I1'] = k['I2'] * k['N2'] / k['N1']; ls = ['I₁ / I₂ = N₂ / N₁  ⟹  I₁ = (I₂ N₂) / N₁', f'I₁ = ({f(k["I2"])} × {f(k["N2"])}) / {f(k["N1"])}']
+            else: k['I1'] = k['I2'] * k['r']; ls = ['I₁ / I₂ = N₂ / N₁  ⟹  I₁ = I₂ × نسبة التحويل', f'I₁ = {f(k["I2"])} × {fr(k["r"])}']
+            add('تيار الابتدائي (محولة مثالية)', ls + [f'I₁ = {f(k["I1"])} A'], f'I₁ = {f(k["I1"])} A')
+        elif st == 'I2':
+            if 'N1' in k and 'N2' in k: k['I2'] = k['I1'] * k['N1'] / k['N2']; ls = ['I₁ / I₂ = N₂ / N₁  ⟹  I₂ = (I₁ N₁) / N₂', f'I₂ = ({f(k["I1"])} × {f(k["N1"])}) / {f(k["N2"])}']
+            else: k['I2'] = k['I1'] / k['r']; ls = ['I₁ / I₂ = N₂ / N₁  ⟹  I₂ = I₁ / نسبة التحويل', f'I₂ = {f(k["I1"])} / ({fr(k["r"])})']
+            add('تيار الثانوي (محولة مثالية)', ls + [f'I₂ = {f(k["I2"])} A'], f'I₂ = {f(k["I2"])} A')
+        elif st == 'I2P':  # محولة مثالية: P₂ = P₁
+            P = k.get('P2', k.get('P1')); k['I2'] = P / k['V2']
+            add('تيار الثانوي', ['P₂ = P₁ = I₂ V₂  ⟹  I₂ = P₂ / V₂', f'I₂ = {f(P)} / {f(k["V2"])}', f'I₂ = {f(k["I2"])} A'], f'I₂ = {f(k["I2"])} A')
+        elif st == 'I1P':
+            P = k.get('P1', k.get('P2', k.get('P'))); k['I1'] = P / k['V1']
+            add('تيار الابتدائي', ['P₁ = P₂ = I₁ V₁  ⟹  I₁ = P₁ / V₁', f'I₁ = {f(P)} / {f(k["V1"])}', f'I₁ = {g(k["I1"])[0]} A'], f'I₁ = {g(k["I1"])[0]} A')
+        elif st == 'Ilamp':
+            k.setdefault('V', k.get('V2')); k['I'] = k['P'] / k['V']; add('تيار المصباح', ['P = I V  ⟹  I = P / V', f'I = {f(k["P"])} / {f(k["V"])}', f'I = {f(k["I"])} A'], f'I = {f(k["I"])} A')
+        elif st == 'P2loss': k['P2'] = k['P1'] - k['loss']; add('القدرة الخارجة', ['P₂ = P₁ − الخسائر', f'P₂ = {W(k["P1"])} − {W(k["loss"])}', f'P₂ = {W(k["P2"])} {PU}'], f'P₂ = {W(k["P2"])} {PU}')
+        elif st == 'P1loss': k['P1'] = k['P2'] + k['loss']; add('القدرة الداخلة', ['P₁ = P₂ + الخسائر', f'P₁ = {W(k["P2"])} + {W(k["loss"])}', f'P₁ = {W(k["P1"])} {PU}'], f'P₁ = {W(k["P1"])} {PU}')
+        elif st == 'eta': k['eta'] = k['P2'] / k['P1']; add('الكفاءة', ['η = (P₂ / P₁) × 100%', f'η = ({W(k["P2"])} / {W(k["P1"])}) × 100%', f'η = {f(k["eta"] * 100)} %'], f'η = {f(k["eta"] * 100)} %')
+        elif st == 'P1eta': k['P1'] = k['P2'] / k['eta']; add('القدرة الداخلة', ['η = P₂ / P₁  ⟹  P₁ = P₂ / η', f'P₁ = {W(k["P2"])} / {f(k["eta"])}', f'P₁ = {W(k["P1"])} {PU}'], f'P₁ = {W(k["P1"])} {PU}')
+        elif st == 'P2eta': k['P2'] = k['P1'] * k['eta']; add('القدرة الخارجة', ['η = P₂ / P₁  ⟹  P₂ = η P₁', f'P₂ = ({f(k["eta"])})({W(k["P1"])})', f'P₂ = {W(k["P2"])} {PU}'], f'P₂ = {W(k["P2"])} {PU}')
+    return giv, [], want, L, ' ، '.join(res)

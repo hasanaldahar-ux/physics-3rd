@@ -103,10 +103,11 @@ def sol_cols(html):
         for g, ls in groups:
             if multi: work += '<div class="g">'
             if g: work += f'<div class="pt">{g}</div>'
-            norm = [l for l in ls if not l.lstrip()[:1] in '•✓']; tg = iter(lab(len(norm)))
+            norm = [l for l in ls if not l.lstrip()[:1] in '•✓◂']; tg = iter(lab(len(norm)))
             for l in ls:
                 c = l.lstrip()[:1]
                 if c == '•': work += f'<div class="ln"><span class="lt">لكل مقاومة</span><div class="line">{l.lstrip()[1:].strip()}</div></div>'
+                elif c == '◂': work += f'<div class="ln"><span class="lt">النتيجة</span><div class="line">{l.lstrip()[1:].strip()}</div></div>'
                 elif c == '✓': work += f'<div class="ck">✓ {l.lstrip()[1:].strip()}</div>'
                 else: work += f'<div class="ln"><span class="lt">{next(tg)}</span><div class="line">{l}</div></div>'
             if multi: work += '</div>'
