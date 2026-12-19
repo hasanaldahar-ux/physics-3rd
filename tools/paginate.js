@@ -82,6 +82,7 @@ window.BUILD = async function (opt) {
         if (/^فهرس/.test(t)) { head = null; return; }
         if (/^الفصل [^ ]+\s*[:：]/.test(t) || /^الفصل (الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع)/.test(t) && !/^الفصل وحلول/.test(t)) { head = [chLabel, chTitle]; blocks.push({ div: true }); return; }
         if (/^مقدّمة/.test(t)) { head = ['مقدمة', 'مقدّمة الملزمة']; return; }
+        if (/^أسئلة الفصل/.test(t)) { head = [chLabel, 'أسئلة الفصل وأجوبتها']; blocks.push({ el: $(`<div class="kn big"><span>أسئلة</span><span>${t}</span></div>`), brk: true, keep: true, head, bank: t }); return; }
         if (/^مسائل الفصل/.test(t)) { head = [chLabel, 'مسائل الفصل وحلولها']; blocks.push({ el: $(`<div class="kn big"><span>مسائل</span><span>${t}</span></div>`), brk: true, keep: true, head, bank: t }); return; }
         head = [chLabel, /^بنك/.test(t) ? 'الأسئلة الوزارية' : /^المسائل/.test(t) ? 'المسائل الوزارية' : /^اختبر/.test(t) ? 'اختبر نفسك' : head ? head[1] : chTitle];
                 blocks.push({ el: $(`<div class="kn big"><span>${/^بنك/.test(t) ? 'أسئلة' : /^المسائل/.test(t) ? 'مسائل' : '★'}</span><span>${t}</span></div>`), brk: true, keep: true, head, bank: t });

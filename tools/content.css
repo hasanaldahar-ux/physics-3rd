@@ -130,3 +130,5 @@ sup.e{font-size:.68em;vertical-align:.55em;line-height:0;font-weight:700}
 .aw{direction:rtl;unicode-bidi:isolate}
 .arf{direction:rtl!important;unicode-bidi:isolate;white-space:normal}
 .pg .arf,.pg .aw,#src .arf,#src .aw{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif!important}
+
+.fig img{max-width:100%;height:auto;display:block;border-radius:6px}
