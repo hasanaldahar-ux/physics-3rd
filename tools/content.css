@@ -1,5 +1,5 @@
 /* أنماط محتوى صفحات الثالث المتوسط — على ألوان قالب الملزمة التفاعلية (بنفسجي + ذهبي) */
-.mz{font-size:13.5px;line-height:1.8;font-weight:500;color:#1E1533}
+.mz{font-size:14px;line-height:1.8;font-weight:500;color:#1E1533}
 .mz p{margin:0;text-align:justify}
 .mz b{color:#2E1065;font-weight:700}
 .mz ul,.mz ol{margin:0;padding-right:22px}
@@ -36,7 +36,7 @@
 .fig .cap{font-size:11px;font-weight:700;color:#6D28D9;text-align:center;line-height:1.45}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-items:start}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;align-items:start}
-.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;line-height:1.6;border:1px solid #D9C8FF;border-radius:8px;overflow:hidden}
+.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.6;border:1px solid #D9C8FF;border-radius:8px;overflow:hidden}
 .tb th{background:#3B1378;color:#fff;font-family:'El Messiri','Alexandria',sans-serif;font-weight:700;padding:3px 6px;border-left:1px solid #5B21B6}
 .tb td{padding:3px 7px;border-top:1px solid #E4D9F2;border-left:1px solid #EFE8FB;vertical-align:top;text-align:start}
 .tb tr:nth-child(even) td{background:#FBF8FF}
@@ -58,7 +58,7 @@
 .bx .alt{margin:0;font-size:11px;font-weight:600;color:#6B4E16;background:#FFF8E8;border-right:3px solid #F5A623;border-radius:4px;padding:2px 8px;line-height:1.6}
 .bx .alt .wzl{font-size:9.5px}
 .bx .ref{margin:0;font-weight:700;color:#7C3AED}
-.sol .st{direction:rtl;text-align:right;font-size:12.5px;color:#1E1533;line-height:1.55}
+.sol .st{direction:rtl;text-align:right;font-size:14px;color:#1E1533;line-height:1.55}
 .sol .st b{color:#0F766E;margin-left:4px}
 .cap2{margin:0;text-align:center;font-size:11px;font-weight:700;color:#6D28D9}
 b.k{color:#BE185D}
@@ -80,8 +80,8 @@ b.k{color:#BE185D}
 .sol.cols>.c{padding:3px 8px 5px;border-left:1px dashed #CBB9F0}
 .sol.cols>.c.w{border-left:0}
 .sol.cols .ch{font-family:'El Messiri','Alexandria',sans-serif;font-weight:700;font-size:12.5px;color:#0F766E;border-bottom:1px solid #D7F0EC;margin:0 -8px 3px;padding:1px 8px;background:#F0FBF9}
-.sol.cols .it{direction:ltr;text-align:right;font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;font-size:13px;color:#2E1065;line-height:1.55;white-space:nowrap}
-.sol.cols .want,.sol.cols .prep{font-size:12.5px;color:#1E1533;line-height:1.55}.sol.cols .want b,.sol.cols .prep b{color:#0F766E}
+.sol.cols .it{direction:ltr;text-align:right;font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;font-size:14px;color:#2E1065;line-height:1.55;white-space:nowrap}
+.sol.cols .want,.sol.cols .prep{font-size:14px;color:#1E1533;line-height:1.55}.sol.cols .want b,.sol.cols .prep b{color:#0F766E}
 .sol.cols .ln{display:flex;align-items:center;gap:6px;padding:2px 0;border-bottom:1px dotted #E7DEF8}
 .sol.cols .ln:last-of-type{border-bottom:0}
 .sol.cols .lt{flex-shrink:0;min-width:46px;text-align:center;font-size:10.5px;font-weight:700;color:#fff;background:#7C3AED;border-radius:5px;padding:0 5px;line-height:1.7}
@@ -90,11 +90,11 @@ b.k{color:#BE185D}
 .sol.cols .line::before{content:''}
 .sol.cols>.ans{grid-column:1/-1;margin:0;padding:3px 10px;border-top:1px solid #E3D8FA;background:#FFFBEE}
 /* خلاصة القوانين والمخطط */
-.bx.law .sym{list-style:none;margin:3px 0 0;padding:0;font-size:12.5px;line-height:1.65}
+.bx.law .sym{list-style:none;margin:3px 0 0;padding:0;font-size:14px;line-height:1.65}
 .bx.law .sym.cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
 .bx.law .sym .ltr{font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;color:#3B1378}
 .bx.law .u{direction:ltr;unicode-bidi:isolate;font-weight:700;color:#B45309}
-.bx.law .use{margin:3px 0 0;font-size:12.5px;color:#4C1D95}
+.bx.law .use{margin:3px 0 0;font-size:14px;color:#4C1D95}
 .lawmap{border:1.5px solid #D9C8FF;border-radius:10px;padding:6px 8px 8px;background:#FBF8FF}
 .lawmap .root{display:flex;flex-direction:column;align-items:center;gap:2px}
 .lawmap .rn{font-family:'El Messiri','Alexandria',sans-serif;font-weight:700;font-size:13.5px;color:#3B1378}
@@ -107,9 +107,9 @@ b.k{color:#BE185D}
 .lawmap .kid::before{content:'';position:absolute;top:-12px;left:50%;height:8px;border-left:2px solid #F5A623}
 .lawmap .kq{font-size:12px;font-weight:700;color:#B45309;text-align:center}
 .lawmap .f{direction:ltr;font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;font-size:15.5px;color:#2E1065;white-space:nowrap}
-.bx.note ol.steps{margin:2px 0 0;padding:0 20px 0 0;font-size:13px;line-height:1.75}
+.bx.note ol.steps{margin:2px 0 0;padding:0 20px 0 0;font-size:14px;line-height:1.75}
 .bx.note ol.steps li::marker{color:#B45309;font-weight:800}
-.bx.note ul.pw{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9}
+.bx.note ul.pw{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.9}
 .bx.note ul.pw .ltr{font-family:'Cambria Math','Noto Sans Math',serif;font-weight:700;color:#3B1378;margin-left:6px}
 .tb.cv td{text-align:right}
 .sol.cols .ln .line{text-align:right}
@@ -118,13 +118,13 @@ b.k{color:#BE185D}
 sup.e{font-size:.68em;vertical-align:.55em;line-height:0;font-weight:700}
 .bx .hd .hdwz{margin-right:8px;display:inline}.bx .hd .hdwz .wzl,.bx .hd .hdwz .wzl .w0{font-size:10.5px}
 .sol.cols .pt{margin:6px 0 2px;padding:2px 8px;border-radius:6px;background:#F3EEFF;color:#4C1D95;font-weight:800;font-size:12.5px;display:inline-block}
-.sol.cols .ck{margin:4px 0 0;font-size:12px;color:#0F766E;font-weight:700}
+.sol.cols .ck{margin:4px 0 0;font-size:14px;color:#0F766E;font-weight:700}
 .sol.cols .gs{display:grid;gap:4px 10px;align-items:start}
 .sol.cols .gs.n2,.sol.cols .gs.n3{grid-template-columns:1fr 1fr}.sol.cols .gs .g:last-child:nth-child(odd){grid-column:1/-1}
 .sol.cols .gs .g{border:1px dashed #DDD3F5;border-radius:8px;padding:2px 6px 4px;min-width:0}
 .sol.cols .gs .g .pt{display:block;margin:2px 0 3px;font-size:11.5px}
 .sol.cols .gs .ln{gap:4px}.sol.cols .gs .lt{font-size:10px;padding:1px 5px}
-.sol.cols .gs .line{font-size:12.5px}
+.sol.cols .gs .line{font-size:14px}
 
 .aw,.arf{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0;font-feature-settings:normal}
 .aw{direction:rtl;unicode-bidi:isolate}
