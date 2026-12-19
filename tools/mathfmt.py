@@ -26,7 +26,20 @@ def side(s):
     m = re.fullmatch(r'(.*?)√\(\s*(.*)\s*\)(.*)', s)
     if m: return side(m.group(1)) + f'<span class="sqrt">√<span class="rad">{side(m.group(2))}</span></span>' + side(m.group(3)) if m.group(1).strip() or m.group(3).strip() else f'<span class="sqrt">√<span class="rad">{side(m.group(2))}</span></span>'
     i = _top_slash(s)
-    if i < 0: return s
+    if i < 0:
+        # كسر داخل قوسين ضمن حاصل ضرب: (a / b) × 100% ← بسط ومقام
+        out, k = '', 0
+        while k < len(s):
+            if s[k] == '(':
+                d, j = 0, k
+                while j < len(s):
+                    d += s[j] == '('; d -= s[j] == ')'
+                    if d == 0: break
+                    j += 1
+                inner = s[k + 1:j]
+                if j < len(s) and ' / ' in inner: out += side(inner); k = j + 1; continue
+            out += s[k]; k += 1
+        return out
     # مجموع كسور: 1 / 3 + 1 / 6 ← كل حدّ كسر مستقل
     d, cuts = 0, []
     for k in range(len(s) - 2):

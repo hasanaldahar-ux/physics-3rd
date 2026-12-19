@@ -60,6 +60,16 @@ window.BUILD = async function (opt) {
     n.querySelectorAll('div.box').forEach(x => x.replaceWith(box(x))); n.querySelectorAll('table.t').forEach(x => x.className = 'tb');
     return n;
   }
+  // ---- الكلمات العربية داخل القوانين: خط عربي واتجاه صحيح حتى لا تتقطع الحروف
+  {
+    const AR = /[\u0600-\u06FF]+(?:[\s\u00A0]+[\u0600-\u06FF]+)*/g, LAT = /[A-Za-z0-9\u0370-\u03FF\u2080-\u209F=+×÷√]/;
+    src.querySelectorAll('.f,.big,.ltr,.line,.it,td.eq,.sd').forEach(el => {
+      if (!/[\u0600-\u06FF]/.test(el.textContent)) return;
+      if (!LAT.test(el.textContent)) { el.setAttribute('dir', 'rtl'); el.classList.add('arf'); return; }
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+      ns.forEach(t => { if (!/[\u0600-\u06FF]/.test(t.data) || t.parentElement.closest('.aw')) return; const f = document.createElement('span'); f.innerHTML = t.data.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(AR, m => `<span class="aw">${m}</span>`); t.replaceWith(...f.childNodes); });
+    });
+  }
   // ---- الكتل بالترتيب
   const blocks = []; // {el, brk, keep, head:[label,title], lesson}
   let head = ['مقدمة', 'مقدّمة الملزمة'];
