@@ -33,7 +33,7 @@ const SKEL = `<div class="pg" data-src="" data-num="0">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 30px; top: 8px; height: 1.5px; background: #3B1378"></div>
 <div style="position: absolute; left: 0; top: 8px; height: 36px; min-width: 78px; box-sizing: border-box; padding: 3px 18px 0 30px; border-radius: 0 0 18px 0; background: #3B1378; border-right: 4px solid #F5A623; color: #FFFFFF; font-family: 'El Messiri', 'Alexandria', sans-serif; font-weight: 700; font-size: 21px; line-height: 1; display: flex; align-items: center; justify-content: center">{{NUM}}</div>
 <div style="position: absolute; right: 30px; left: 96px; top: 12px; height: 30px; display: flex; align-items: center; justify-content: space-between">
-<span style="font-size: 10.5px; font-weight: 600; color: #7B6A9B">مكتبة مدارس الامراء الأهلية - البصرة - قضاء الصادق</span>
+<span style="font-size: 11px; font-weight: 700; color: #5B21B6">جميع الحقوق محفوظة لمدارس الأمراء الأهلية</span>
 <div dir="ltr" style="display: flex; align-items: center; gap: 6px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11.5px; color: #3B1378">
 <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
 <span>0770 567 6463</span>
@@ -90,7 +90,9 @@ const intro = [];
 // رمز QR «امسح الرمز» أعلى كل صفحة (كما في القالب): يفتح الصفحة نفسها في موقع الملزمة
 const QRB = 'https://hasanaldahar-ux.github.io/physics-3rd/part1/#';
 const QR = JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools/qr.py'), QRB, ...chapPages.map(p => p.key)], { encoding: 'utf8' }));
-chapPages.forEach(p => { const [d, n] = QR[p.key]; p.html = p.html.replace(/^(<div class="pg"[^>]*>)/, `$1<a class="pgqr" href="${QRB}${p.key}.dc.html" target="_blank" title="شرح الصفحة"><span class="lb"><b>امسح الرمز</b></span><span class="q"><svg viewBox="0 0 ${n} ${n}" class="segno"><path class="qrline" stroke="#2e1a7a" d="${d}"/></svg></span></a>`); });
+// QR (شرح المدرّس) في صفحات المسائل فقط — لا حاجة له في الشرح النظري (طلب المستخدم 2026-12-21)
+const isProb = p => /font-size: 19px; line-height: 1.3; color: #FFFFFF">مسائل الفصل وحلولها</.test(p.html);
+chapPages.forEach(p => { if (!isProb(p)) return; const [d, n] = QR[p.key]; p.html = p.html.replace(/^(<div class="pg"[^>]*>)/, `$1<a class="pgqr" href="${QRB}${p.key}.dc.html" target="_blank" title="شرح الصفحة"><span class="lb"><b>امسح الرمز</b></span><span class="q"><svg viewBox="0 0 ${n} ${n}" class="segno"><path class="qrline" stroke="#2e1a7a" d="${d}"/></svg></span></a>`); });
 
 // صفحات القالب: الغلاف، الشعار، فاصل الفصل، الغلاف الخلفي
 const subst = (s, a) => a.reduce((x, [f, t]) => { if (!x.includes(f)) throw new Error('missing: ' + f.slice(0, 50)); return x.split(f).join(t); }, s);
@@ -122,7 +124,7 @@ ${keep}<svg viewBox="0 0 348 34" style="position: absolute; left: 400px; top: 45
 <span style="position: absolute; left: 0; right: 0; top: 858px; text-align: center; font-weight: 600; font-size: 15px; color: #E9DDFB">إعداد</span>
 <span style="position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-family: 'El Messiri', sans-serif; font-weight: 700; font-size: 62px; line-height: 1.25; color: #F5C04A; text-shadow: 0 4px 12px rgba(20,6,50,0.45)">مدارس الأمراء الأهلية</span>
 <span style="position: absolute; left: 0; right: 0; top: 968px; display: flex; justify-content: center"><span style="padding: 4px 22px; border-radius: 18px; border: 1.5px solid rgba(240,185,60,0.8); background: rgba(255,255,255,0.07); font-weight: 700; font-size: 16px">ملزمة الفيزياء</span></span>
-<div style="position: absolute; left: 40px; right: 40px; top: 1040px; height: 50px; box-sizing: border-box; padding: 0 22px; border-radius: 25px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px"><span>مكتبة مدارس الامراء الأهلية · البصرة · قضاء الصادق</span><span style="direction: ltr">0770 567 6463</span></div>
+<div style="position: absolute; left: 40px; right: 40px; top: 1040px; height: 50px; box-sizing: border-box; padding: 0 22px; border-radius: 25px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px"><span>جميع الحقوق محفوظة لمدارس الأمراء الأهلية</span><span style="direction: ltr">0770 567 6463</span></div>
 </div>
 </div>`;
 }
@@ -146,6 +148,7 @@ perCh.forEach(({ C, divNum, toc, pages }) => {
 });
 let back = rd('Back1.html');
 back = subst(back, [['ملزمة الفيزياء · السادس العلمي · العام الدراسي 2027', 'ملزمة الفيزياء · الثالث المتوسط · العام الدراسي 2027'], ['يضم الجزء الأول', 'يضم هذا الإصدار'], ['يليه الجزء الثاني: الفصول من الخامس إلى التاسع', CHS.length >= 9 ? 'فصول المنهج التسعة كاملة مع الأسئلة الوزارية لكل الأدوار' : 'تليه بقية فصول المنهج']]);
+back = back.replace('>مكتبة مدارس الامراء الأهلية - البصرة - قضاء الصادق</span>', '></span>');
 back = back.replace('left: 322px; top: 110px; width: 150px; height: 150px;', 'left: 322px; top: 58px; width: 150px; height: 150px;')
   .replace('<span style="position: absolute; left: 0; right: 0; top: 290px;', '<span style="position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.6; color: #F0B93C">جميع الحقوق محفوظة لمدارس الأمراء الأهلية</span>\n<span style="position: absolute; left: 0; right: 0; top: 244px; text-align: center; font-weight: 500; font-size: 12.5px; line-height: 1.6; color: #CDB8F5">يُمنع النسخ أو الطبع أو النشر دون إذن خطي</span>\n<span style="position: absolute; left: 0; right: 0; top: 290px;');
 const big = CHS.length > 6;
