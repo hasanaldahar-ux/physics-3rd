@@ -132,3 +132,4 @@ sup.e{font-size:.68em;vertical-align:.55em;line-height:0;font-weight:700}
 .pg .arf,.pg .aw,#src .arf,#src .aw{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif!important}
 
 .fig img{max-width:100%;height:auto;display:block;border-radius:6px}
+.old{display:inline-block;font-family:'El Messiri','Alexandria',sans-serif;font-size:9px;font-weight:800;color:#fff;background:#57534E;padding:0 5px;border-radius:3px;margin:0 3px;line-height:1.5;white-space:nowrap;vertical-align:middle}
