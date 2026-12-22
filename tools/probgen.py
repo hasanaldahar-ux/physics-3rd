@@ -61,6 +61,9 @@ def parallel(Rs, V=None, It=None, power=None):
         V = It * Req
         L += ['§ ② فرق الجهد (متساوٍ على كل مقاومة في التوازي)', 'V = I R_eq', f'V = ({f(It)})({f(Req)})', f'V = {f(V)} V']
         want.append('فرق الجهد على كل مقاومة')
+    else:
+        want.append('فرق الجهد على كل مقاومة')
+        L += ['§ فرق الجهد على كل مقاومة (التوازي)', ' = '.join(f'V{sym(i)}' for i in range(len(Rs))) + f' = V = {f(V)} V']
     L.append('§ ' + ('③' if It is not None else '②') + ' التيار في كل مقاومة <span class="ltr">(I = V/R)</span>')
     Is = [V / r for r in Rs]
     for i, (r, c) in enumerate(zip(Rs, Is)): L.append(f'• I{sym(i)} = V / R{sym(i)} = {f(V)} / {f(r)} = {f(c)} A')
@@ -222,7 +225,7 @@ def trans(given, steps, kw=False):
             up = k['V2'] > k['V1'] if 'V1' in k and 'V2' in k else k['N2'] > k['N1'] if 'N1' in k and 'N2' in k else k['r'] > 1
             why = ('V₂ > V₁' if up else 'V₂ < V₁') if 'V1' in k and 'V2' in k else ('N₂ > N₁' if up else 'N₂ < N₁') if 'N1' in k and 'N2' in k else ('نسبة التحويل > 1' if up else 'نسبة التحويل < 1')
             t = 'رافعة للفولطية' if up else 'خافضة للفولطية'
-            L.append(f'§ {N[len(res)]} نوع المحولة'); L.append(f'◂ <span class="ltr">{why}</span> ⟹ <span class="arf" style="white-space:nowrap">المحولة {t}</span>'); res.append(f'المحولة {t}'); want.append('نوع المحولة')
+            L.append(f'§ {N[len(res)]} نوع المحولة'); L.append(f'◂ <span style="white-space:nowrap"><span class="ltr">{why}</span> ⟹ <span class="arf">المحولة {t.split()[0]}</span></span>'); res.append(f'المحولة {t}'); want.append('نوع المحولة')
         elif st == 'N2': k['N2'] = k['N1'] * k['V2'] / k['V1']; add('عدد لفات الثانوي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₂ = (N₁ V₂) / V₁', f'N₂ = ({f(k["N1"])} × {f(k["V2"])}) / {f(k["V1"])}', f'N₂ = {f(k["N2"])} لفة'], f'N₂ = {f(k["N2"])} لفة')
         elif st == 'N1': k['N1'] = k['N2'] * k['V1'] / k['V2']; add('عدد لفات الابتدائي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₁ = (N₂ V₁) / V₂', f'N₁ = ({f(k["N2"])} × {f(k["V1"])}) / {f(k["V2"])}', f'N₁ = {f(k["N1"])} لفة'], f'N₁ = {f(k["N1"])} لفة')
         elif st == 'V2':
