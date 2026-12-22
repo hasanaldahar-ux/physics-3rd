@@ -19,7 +19,7 @@ window.BUILD = async function (opt) {
       let h = ' ' + hot.map(g => `<span class="hot">${g.textContent.trim()}</span>`).join('');
       // «أول 2012» ← «2012 د1» (رموز طريقة الملزمة)، مرتبة حسب السنة
       const RD = [['أول خاص', 'د1 خاص'], ['ثاني غائبين', 'د2 غائبين'], ['خارج القطر', 'خ'], ['أول', 'د1'], ['ثاني', 'د2'], ['ثالث', 'د3'], ['تمهيدي', 'تمهيدي'], ['نازحين', 'نازحين']];
-      const fmt = t => { const y = (t.match(/\d{4}/) || [''])[0]; let r = t.replace(y, '').trim(); const m = RD.find(([a]) => r === a); return { y, t: y + ' ' + (m ? m[1] : r) }; };
+      const fmt = t => { const y = (t.match(/\d{4}/) || [''])[0]; let r = t.replace(y, '').trim(); if (/نازحين/.test(r)) r = 'نازحين'; else if (/خارج القطر/.test(r)) r = 'خارج القطر'; const m = RD.find(([a]) => r === a); return { y, t: y + ' ' + (m ? m[1] : r) }; };
       const ys = yrs.map(g => fmt(g.textContent.trim())).filter(o => o.y).sort((a, b) => a.y - b.y);
       if (ys.length) h += '<span class="w0">وزاري</span>' + ys.map(o => `<span class="y">${o.t}</span>`).join('<span class="d">·</span><wbr>');
       out.innerHTML = h; s.parentNode.insertBefore(out, s); grp.forEach(g => g.remove());

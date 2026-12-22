@@ -57,7 +57,7 @@ def expr(s):
     if ' / ' not in s and '√(' not in s: return s
     out = []
     for j, chunk in enumerate(re.split(r'\s*⟹\s*', s)):
-        parts = re.split(r'\s+(=|∝)\s+', chunk)
+        parts = re.split(r'\s+(=|∝|≈)\s+', chunk)
         seg = ''.join(f' {p} ' if k % 2 else f'<span class="sd">{side(p)}</span>' for k, p in enumerate(parts))
         out.append(f'<span class="eqc">{seg}</span>')
     return '<span class="imp">⟹</span>'.join(out)
@@ -92,12 +92,20 @@ def sol_cols(html):
                 lab = ch.b.get_text().strip(' :'); ch.b.extract()
                 inner = ''.join(str(x) for x in ch.contents).strip()
                 if lab in ('المعطيات', 'التحويلات'):
-                    txt = BeautifulSoup(inner, 'html.parser').get_text()
-                    items = [f'<span class="ltr">{t.strip()}</span>' for t in re.split(r'\s*\|\s*', txt.replace('\xa0', ' ')) if t.strip()]
+                    # نأخذ النص المجرد ثم نعيد تنسيق كل بند وحده، وإلا ضاع خط الكسر (V₂V₁ = 12)
+                    bs = BeautifulSoup(inner, 'html.parser')
+                    for fr in bs.select('span.fr')[::-1]:
+                        a, b = fr.find_all('span', recursive=False)[:2]; fr.replace_with(f'{a.get_text()} / {b.get_text()}')
+                    txt = bs.get_text()
+                    items = [f'<span class="ltr">{expr(t.strip())}</span>' for t in re.split(r'\s*\|\s*', txt.replace('\xa0', ' ')) if t.strip()]
                     (giv if lab == 'المعطيات' else cnv).extend(items)
                 elif lab == 'التهيئة': prep = inner
                 elif lab == 'المطلوب': want = inner
-            elif 'line' in cls: lines.append(''.join(str(x) for x in ch.contents))
+            elif 'line' in cls:
+                l = ''.join(str(x) for x in ch.contents); t = ch.get_text().lstrip()
+                # علامة السطر (§ • ◂ ✓) قد تُدفن داخل وسوم الكسر؛ نخرجها إلى أول السطر
+                if t[:1] in '§•◂✓' and not l.lstrip().startswith(t[0]): l = t[0] + ' ' + l.replace(t[0], '', 1)
+                lines.append(l)
             else: rest.append(str(ch))
         def lab(n):
             tags = ['القانون'] + ['التعويض'] * max(0, n - 2) + (['الناتج'] if n > 1 else [])
@@ -138,3 +146,30 @@ def sup_tags(html):
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r'[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '<sup class="e">' + m.group().translate(SUP) + '</sup>', parts[i])
     return ''.join(parts)
+
+# عدد + وحدة لاتينية داخل نص عربي (12 V، 40 J، 5 cm × 8 cm، 1400 W/m²) يُعزل LTR كي لا تنقلب الوحدة قبل العدد
+_NUM = r'\d+(?:\.\d+)?(?:\s?×\s?10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s?[–-]\s?\d+(?:\.\d+)?)?'
+_UNIT = r'(?:minutes|hours|kWh|kW|MHz|Hz|W/m²|N/C|N·m²/C²|μC|μs|μA|mA|Ω|V|A|C|s|W|J|h|km|cm|mm|m²|m/s|m|N|eV|%|min)'
+_UNIT_RE = re.compile(rf'(?<![\w.⁰¹²³⁴⁵⁶⁷⁸⁹])({_NUM}\s?{_UNIT}(?:\s?×\s?{_NUM}\s?{_UNIT})?)(?![A-Za-z²])')
+_SKIP_CLS = re.compile(r'\b(ltr|line|big|eq|it|fr|sd|eqc|f|ch|sqrt|e)\b')
+_VOID = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col'}
+def units_ltr(html):
+    out, stack = [], []
+    for tok in re.split(r'(<[^>]+>)', html):
+        if tok.startswith('<'):
+            m = re.match(r'<\s*(/)?\s*([a-zA-Z0-9]+)([^>]*)>', tok)
+            if m and not tok.startswith('<!'):
+                close, name, rest = m.group(1), m.group(2).lower(), m.group(3)
+                if close:
+                    while stack:
+                        n, _ = stack.pop()
+                        if n == name: break
+                elif name not in _VOID and not rest.rstrip().endswith('/'):
+                    cls = re.search(r'class="([^"]*)"', rest)
+                    skip = name in ('svg', 'script', 'style', 'sub', 'sup', 'text') or bool(cls and _SKIP_CLS.search(cls.group(1)))
+                    stack.append((name, skip))
+            out.append(tok)
+        else:
+            if any(s for _, s in stack) or not stack: out.append(tok)
+            else: out.append(_UNIT_RE.sub(r'<span class="ltr">\1</span>', tok))
+    return ''.join(out)

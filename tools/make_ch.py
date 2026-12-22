@@ -5,6 +5,15 @@
 #  <!--PROB ... --> ← مسألة محلولة بطريقة الملزمة (q:: y:: giv:: cnv:: want:: prep:: l:: ans:: ref::)
 # ويطبع في النهاية أسئلة الفصل الوزارية التي لم يغطّها أي نمط، لضمان عدم إسقاط أي سؤال.
 import os, re, sys
+
+def ans_ltr(a):
+    # كل مقطع رياضي (رموز وأعداد ووحدات) يُعزل LTR كي لا تنقلب الوحدة أو % أو الكسر في سطر الجواب
+    if '<' in a: return a
+    def w(m):
+        t = m.group(0); core = t.strip()
+        if not re.search(r'\d', core): return t
+        return t[:len(t) - len(t.lstrip())] + f'<span class="ltr">{core}</span>' + t[len(t.rstrip()):]
+    return re.sub(r'[^\u0600-\u06FF،]+', w, a)
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = int(sys.argv[1])
 BANK = os.environ.get('BANK', '/mnt/project-files/physics-3rd/wizari/ALL-wizari.txt')
@@ -52,12 +61,12 @@ def prob(m):
     sol = f'<div class="st"><b>المعطيات:</b> <span class="ltr">{d["giv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
     if d.get('cnv'): sol += f'<div class="st"><b>التحويلات:</b> <span class="ltr">{d["cnv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
     if d.get('prep'): sol += f'<div class="st"><b>التهيئة:</b> {d["prep"]}</div>'
-    sol += f'<div class="st"><b>المطلوب:</b> {d["want"]}</div>' + ''.join(f'<div class="line">{l}</div>' for l in d['l']) + f'<p class="ans">{d["ans"]}</p>'
+    sol += f'<div class="st"><b>المطلوب:</b> {d["want"]}</div>' + ''.join(f'<div class="line">{l}</div>' for l in d['l']) + f'<p class="ans">{ans_ltr(d["ans"])}</p>'
     return head + f'<div class="sol">{sol}</div></div>'
 src = re.sub(r'<!--PROB(.*?)-->', prob, src, flags=re.S)
 html = src.replace('{{DEFS}}', defs)
-sys.path.insert(0, f'{R}/tools'); from mathfmt import fmt_inline, sol_cols, sup_tags
-html = sup_tags(sol_cols(fmt_inline(html)))
+sys.path.insert(0, f'{R}/tools'); from mathfmt import fmt_inline, sol_cols, sup_tags, units_ltr
+html = sup_tags(units_ltr(sol_cols(fmt_inline(html))))
 html = re.sub(r'\b([RVIP])_(eq|R|in|out)\b', r'\1<sub>\2</sub>', html)
 assert '{{' not in html, re.findall(r'\{\{[^}]*\}\}', html)
 open(f'{R}/content/ch{N}.html', 'w', encoding='utf-8').write(html)

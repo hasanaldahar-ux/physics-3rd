@@ -11,5 +11,8 @@ await p.evaluate(() => {
   pages.forEach(c => { const w = document.createElement('div'); w.className = 'sheet'; w.appendChild(c); document.body.appendChild(w); });
 });
 await p.waitForTimeout(800);
+await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+const bad = await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
+if (bad.length) { console.error('صور غير محمّلة:', bad.join(' , ')); await b.close(); process.exit(2); }
 await p.pdf({ path: out, width: '794px', height: '1123px', printBackground: true });
 await b.close();
