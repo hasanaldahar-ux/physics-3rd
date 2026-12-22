@@ -122,7 +122,7 @@ window.BUILD = async function (opt) {
       if (b.el.matches('table')) {
         const rows = [...b.el.querySelectorAll('tr')], hdr = rows[0].querySelector('th') ? rows.shift() : null;
         let t = b.el.cloneNode(false); if (hdr) t.appendChild(hdr.cloneNode(true)); cur.main.appendChild(t);
-        for (const r of rows) { t.appendChild(r); if (!fits(cur.main)) { r.remove(); if (t.querySelectorAll('tr').length <= (hdr ? 1 : 0)) t.remove(); cur = newPage(b.head); t = b.el.cloneNode(false); if (hdr) t.appendChild(hdr.cloneNode(true)); cur.main.appendChild(t); t.appendChild(r); } }
+        for (const r of rows) { t.appendChild(r); if (!fits(cur.main)) { r.remove(); const empty = t.querySelectorAll('tr').length <= (hdr ? 1 : 0); if (empty) t.remove(); const carry = []; if (empty) { let k = i - 1; while (k >= 0 && blocks[k].keep && blocks[k].el && blocks[k].el.parentNode === cur.main && cur.main.children.length > carry.length + 1) { carry.unshift(blocks[k]); k--; } carry.forEach(c => c.el.remove()); } cur = newPage(b.head); carry.forEach(c => cur.main.appendChild(c.el)); t = b.el.cloneNode(false); if (hdr) t.appendChild(hdr.cloneNode(true)); cur.main.appendChild(t); t.appendChild(r); } }
         continue;
       }
       // ما يجب أن يبقى مع ما بعده (عنوان الموضوع/العنوان الفرعي) ينتقل معه

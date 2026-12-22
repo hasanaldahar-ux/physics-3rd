@@ -133,3 +133,10 @@ sup.e{font-size:.68em;vertical-align:.55em;line-height:0;font-weight:700}
 
 .fig img{max-width:100%;height:auto;display:block;border-radius:6px}
 .old{display:inline-block;font-family:'El Messiri','Alexandria',sans-serif;font-size:9px;font-weight:800;color:#fff;background:#57534E;padding:0 5px;border-radius:3px;margin:0 3px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+/* مسألتان قصيرتان في عمودين: المعطيات والتحويلات فوق، والحل تحتها بعرض الخلية */
+.g2 .sol.cols.n2{grid-template-columns:1fr}
+.g2 .sol.cols.n3{grid-template-columns:1fr 1fr}
+.g2 .sol.cols>.c.w{grid-column:1/-1;border-top:1px dashed #CBB9F0}
+.g2 .sol.cols>.c:not(.w) .it{display:inline-block;margin-left:12px}
+.g2 .sol.cols>.c:not(.w){direction:ltr;text-align:left}
+.g2 .sol.cols>.c:not(.w) .ch{direction:rtl;text-align:right}

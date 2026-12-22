@@ -68,6 +68,7 @@ src = re.sub(r'<!--PROB(.*?)-->', prob, src, flags=re.S)
 html = src.replace('{{DEFS}}', defs)
 sys.path.insert(0, f'{R}/tools'); from mathfmt import fmt_inline, sol_cols, sup_tags, units_ltr
 html = sup_tags(units_ltr(sol_cols(fmt_inline(html))))
+from pairprob import pair; html = pair(html)
 html = re.sub(r'\b([RVIP])_(eq|R|in|out)\b', r'\1<sub>\2</sub>', html)
 assert '{{' not in html, re.findall(r'\{\{[^}]*\}\}', html)
 open(f'{R}/content/ch{N}.html', 'w', encoding='utf-8').write(html)

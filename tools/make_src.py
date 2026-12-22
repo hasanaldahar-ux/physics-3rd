@@ -119,6 +119,7 @@ for p in P:
 html = src.replace('{{DEFS}}', defs).replace('{{PROBLEMS}}', '\n'.join(out))
 import sys; sys.path.insert(0, f'{R}/tools'); from mathfmt import fmt_inline, sol_cols, sup_tags, units_ltr
 html = sup_tags(units_ltr(sol_cols(fmt_inline(html))))
+from pairprob import pair; html = pair(html)
 for i, s in enumerate(svgs): html = html.replace('{{SVG%d}}' % i, s)
 assert '{{' not in html, re.findall(r'\{\{[^}]*\}\}', html)
 open(f'{R}/content/ch1.html', 'w', encoding='utf-8').write(html)
