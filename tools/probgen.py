@@ -66,7 +66,7 @@ def parallel(Rs, V=None, It=None, power=None):
     for i, (r, c) in enumerate(zip(Rs, Is)): L.append(f'• I{sym(i)} = V / R{sym(i)} = {f(V)} / {f(r)} = {f(c)} A')
     if It is None:
         It = sum(Is)
-        L += ['§ التيار الكلي', 'I = ' + ' + '.join(f'I{sym(i)}' for i in range(len(Rs))) + ' = ' + ' + '.join(f(c) for c in Is) + f' = {f(It)} A']
+        want.append('التيار الكلي'); L += ['§ التيار الكلي', 'I = ' + ' + '.join(f'I{sym(i)}' for i in range(len(Rs))) + ' = ' + ' + '.join(f(c) for c in Is) + f' = {f(It)} A']
     else:
         L.append(f'✓ تحقّق: <span class="ltr">' + ' + '.join(f(c) for c in Is) + f' = {f(It)} A</span> وهو التيار الكلي')
     want.append('التيار في كل مقاومة')
@@ -187,7 +187,7 @@ def power(given, steps, t=None, price=None):
         elif st == 'Wk': k['Wk'] = k['P'] / 1000 * k['th']; add('الطاقة بالكيلوواط·ساعة', 'W = P(kW) × t(h)', f'W = ({g(k["P"] / 1000)[0]})({TH(t, k)})', 'Wk', k['Wk'])
         elif st == 'cost': k['cost'] = k['Wk'] * price; add('الكلفة (المبلغ)', 'الكلفة = W(kWh) × ثمن الوحدة', f'الكلفة = ({g(k["Wk"])[0]})({f(price)})', 'cost', k['cost'])
     if t and t[1] != 's' and any(s in steps for s in ('W=Pt', 'P=W/t')): cnv.append(f'{f(t[0])} {t[1]} = {f(k["ts"])} s')
-    if t and 'Wk' in steps and t[1] != 'h': cnv.append(f'{f(t[0])} {t[1]} = {TH(t, k)} h')
+    if t and 'Wk' in steps and t[1] != 'h': cnv.append(f'{f(t[0])} {t[1]} = ' + (f'({TH(t, k)}) h' if ' / ' in TH(t, k) else f'{TH(t, k)} h'))
     if 'Wk' in steps and 'P' in given: cnv.append(f'{f(given["P"])} W = {g(given["P"] / 1000)[0]} kW')
     ans = ' ، '.join(r.replace('Wk', 'W').replace('cost', 'الكلفة') for r in res)
     L = [l.replace('Wk ', 'W ').replace('cost ', 'الكلفة ') if not l.startswith('§') else l for l in L]
@@ -222,7 +222,7 @@ def trans(given, steps, kw=False):
             up = k['V2'] > k['V1'] if 'V1' in k and 'V2' in k else k['N2'] > k['N1'] if 'N1' in k and 'N2' in k else k['r'] > 1
             why = ('V₂ > V₁' if up else 'V₂ < V₁') if 'V1' in k and 'V2' in k else ('N₂ > N₁' if up else 'N₂ < N₁') if 'N1' in k and 'N2' in k else ('نسبة التحويل > 1' if up else 'نسبة التحويل < 1')
             t = 'رافعة للفولطية' if up else 'خافضة للفولطية'
-            L.append(f'§ {N[len(res)]} نوع المحولة'); L.append(f'◂ <span class="ltr">{why}</span> ⟸ المحولة {t}'); res.append(f'المحولة {t}'); want.append('نوع المحولة')
+            L.append(f'§ {N[len(res)]} نوع المحولة'); L.append(f'◂ <span class="ltr">{why}</span> ⟹ <span class="arf" style="white-space:nowrap">المحولة {t}</span>'); res.append(f'المحولة {t}'); want.append('نوع المحولة')
         elif st == 'N2': k['N2'] = k['N1'] * k['V2'] / k['V1']; add('عدد لفات الثانوي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₂ = (N₁ V₂) / V₁', f'N₂ = ({f(k["N1"])} × {f(k["V2"])}) / {f(k["V1"])}', f'N₂ = {f(k["N2"])} لفة'], f'N₂ = {f(k["N2"])} لفة')
         elif st == 'N1': k['N1'] = k['N2'] * k['V1'] / k['V2']; add('عدد لفات الابتدائي', ['V₁ / V₂ = N₁ / N₂  ⟹  N₁ = (N₂ V₁) / V₂', f'N₁ = ({f(k["N2"])} × {f(k["V1"])}) / {f(k["V2"])}', f'N₁ = {f(k["N1"])} لفة'], f'N₁ = {f(k["N1"])} لفة')
         elif st == 'V2':

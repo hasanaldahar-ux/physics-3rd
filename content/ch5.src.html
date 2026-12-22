@@ -56,9 +56,10 @@
 <h3>أولاً: الفاصم الكهربائي (الفيوز) Fuse</h3>
 <div class="box def"><span class="tag">تعريف · وزاري</span>
 <p><b>الفاصم:</b> سلك رفيع (ذو درجة انصهار واطئة) <b class="k">ينصهر عند مرور تيار أكبر من المسموح به</b> فيقطع الدائرة، وفائدته <b>حماية الدائرة والأجهزة من العطب والتلف</b>. ويُربط على <b class="k">التوالي مع السلك الحار (الحي)</b>.</p>
-⟦Y:(الفائدة\|.{0,10}الفاصم|^ما\|الفاصم الكهربائي|^اختر\|يدعى الجهاز الذي يحمي|^املأ\|الفاصم يجب|^صح/خطأ\|(قاطع الدورة \(الفاصم\)|الفاصم))⟧
+⟦Y:(الفائدة\|.{0,10}الفاصم|^ما\|الفاصم الكهربائي|^اختر\|يدعى الجهاز الذي يحمي|^املأ\|الفاصم يجب)⟧
 </div>
 <div class="box why" data-lab="صحّح"><span class="tag">صحّح: (1) الفاصم يجب أن يُربط على التوازي مع السلك الحي. (2) قاطع الدورة (الفاصم) يجب أن يُربط على التوالي مع السلك المتعادل.</span>
+⟦Y:^صح/خطأ\|(قاطع الدورة \(الفاصم\)|الفاصم)⟧
 <p class="ans">(1) <b class="k">خطأ</b>، والصواب: على <b>التوالي</b>. &nbsp; (2) <b class="k">خطأ</b>، والصواب: مع السلك <b>الحار (الحي)</b>. &nbsp;◂ املأ: الفاصم يجب أن يُربط على <b>التوالي</b> مع السلك <b>الحار (الحي)</b>. &nbsp;◂ اختر: الجهاز الذي يحمي الأجهزة من العطب عند مرور تيار عالٍ هو <b>الفاصم</b>.</p></div>
 
 <h3>ثانياً: قاطع الدورة الكهربائية Circuit Breaker</h3>
@@ -81,7 +82,7 @@
 <rect x="92" y="28" width="16" height="40" fill="#2E7D32"/><text x="88" y="84" fill="#2E7D32">E</text>
 <rect x="45" y="95" width="16" height="40" fill="#13315C"/><text x="40" y="150" fill="#13315C">N</text>
 <rect x="140" y="95" width="16" height="40" fill="#B3261E"/><text x="137" y="150" fill="#B3261E">L</text>
-<rect x="120" y="60" width="40" height="14" rx="5" fill="#C9A227"/><text x="118" y="56" font-size="11">فاصم</text></svg>
+<rect x="120" y="60" width="40" height="14" rx="5" fill="#C9A227"/><text x="145" y="55" text-anchor="middle" font-size="11" fill="#B3261E">فاصم</text></svg>
 <div class="cap">الشكل (1) القابس ذو الفاصم</div></div>
 </div>
 
@@ -104,7 +105,7 @@
 <ol><li>عدم لمس الأسلاك المكشوفة، و<b>عدم ترك الأسلاك متهرئة</b> (مكشوفة بدون عازل).</li><li>عدم لمس الأجهزة الكهربائية <b>بيد مبللة</b>.</li><li><b>تأريض الأجهزة</b> ذات الغلاف المعدني، واستعمال الفاصم وقاطع الدورة.</li><li>عدم ملامسة الشخص المتعرض للصعقة (نقطع التيار أولاً أو نبعده بجسم عازل).</li><li>تجنّب وضع جسم معدني ممسوك باليد في نقطة الكهرباء (المقبس)، وعدم تحميل المقبس فوق طاقته.</li><li>تجنّب أن يتصل جسمك بين السلك الحي والمتعادل أو بين الحي والأرض، وقطع التيار قبل الإصلاح.</li></ol>
 <p class="use">◂ «من إجراءات السلامة عدم ترك أسلاك الكهرباء مكشوفة دون عازل» ⟸ <b class="k">صحيحة</b>.</p></div>
 <div class="box why" data-lab="علّل"><span class="tag">يقف الطائر على سلك مكشوف عالي الجهد دون أن يُصعق.</span>
-⟦Y:^علل\|يقف الطائر⟧
+⟦Y15:(^علل\|يقف الطائر|لطائر أن يقف)⟧
 <p class="ans">لأن قدمي الطائر على <b>السلك نفسه</b>، فلا يوجد فرق جهد بين قدميه (تقريباً)، ولا يتصل جسمه بالأرض أو بسلك آخر، فلا ينساب تيار خلال جسمه.</p></div>
 <div class="box why" data-lab="علّل"><span class="tag">علّل: (1) تُوضع سلاسل معدنية لسيارات نقل الوقود. (2) تُربط المصابيح على التوازي. (3) تؤرض الأجهزة.</span>
 ⟦Y:^علل\|سلاسل معدنية لسيارات الوقود⟧
@@ -204,7 +205,7 @@
 <p class="q">الشكل يمثل دائرة كهربائية تحتوي على مصباح L وفولطميتر وأميتر، فإذا كانت قراءة الفولطميتر <span class="ltr">3 V</span> وقراءة الأميتر <span class="ltr">0.5 A</span> احسب: ① مقاومة المصباح. ② قدرة المصباح.</p>
 <div class="fig"><img src="assets/tb/ch5-p1.png" alt="دائرة فيها مصباح وأميتر وفولطميتر" style="width: 230px"></div>
 <div class="sol">
-<div class="st"><b>المعطيات:</b> <span class="ltr">V = 3 V &nbsp;|&nbsp; I = 0.5 A</span></div>
+<div class="st"><b>المعطيات:</b> <span class="ltr gv">V = 3 V &nbsp;|&nbsp; I = 0.5 A</span></div>
 <div class="st"><b>المطلوب:</b> المقاومة <span class="ltr">R</span> والقدرة <span class="ltr">P</span></div>
 <div class="line">R = V / I = 3 / 0.5 = 6 Ω</div>
 <div class="line">P = I V = 0.5 × 3 = 1.5 W</div>
@@ -212,7 +213,7 @@
 <div class="box ex"><span class="tag">مسألة (2) من الكتاب</span>
 <p class="q">مقاومتان <span class="ltr">90 Ω</span> و <span class="ltr">180 Ω</span> مربوطتان على التوازي وربطت المجموعة عبر مصدر فرق جهده <span class="ltr">36 V</span>. احسب: ① التيار المنساب في كل مقاومة. ② القدرة المستهلكة في كل مقاومة بطريقتين مختلفتين، وقارن بينهما. ماذا تستنتج؟</p>
 <div class="sol">
-<div class="st"><b>المعطيات:</b> <span class="ltr">R₁ = 90 Ω &nbsp;|&nbsp; R₂ = 180 Ω &nbsp;|&nbsp; V = 36 V</span> (على التوازي فالجهد نفسه على كل مقاومة)</div>
+<div class="st"><b>المعطيات:</b> <span class="ltr gv">R₁ = 90 Ω &nbsp;|&nbsp; R₂ = 180 Ω &nbsp;|&nbsp; V = 36 V</span> (على التوازي فالجهد نفسه على كل مقاومة)</div>
 <div class="st"><b>المطلوب:</b> <span class="ltr">I₁</span> و <span class="ltr">I₂</span> و <span class="ltr">P₁</span> و <span class="ltr">P₂</span></div>
 <div class="line">I₁ = V / R₁ = 36 / 90 = 0.4 A</div>
 <div class="line">I₂ = V / R₂ = 36 / 180 = 0.2 A</div>
@@ -223,8 +224,8 @@
 <div class="box ex"><span class="tag">مسألة (3) من الكتاب</span>
 <p class="q">مصباح يحمل الصفات <span class="ltr">24 W</span> و <span class="ltr">21 V</span>. احسب بالكيلوواط·ساعة الطاقة المستهلكة خلال <span class="ltr">10 hours</span>.</p>
 <div class="sol">
-<div class="st"><b>المعطيات:</b> <span class="ltr">P = 24 W &nbsp;|&nbsp; t = 10 h</span></div>
-<div class="st"><b>التحويلات:</b> <span class="ltr">P = 24 / 1000 = 0.024 kW</span></div>
+<div class="st"><b>المعطيات:</b> <span class="ltr gv">P = 24 W &nbsp;|&nbsp; t = 10 h</span></div>
+<div class="st"><b>التحويلات:</b> <span class="ltr gv">P = 24 / 1000 = 0.024 kW</span></div>
 <div class="st"><b>المطلوب:</b> الطاقة <span class="ltr">W</span> بوحدة <span class="ltr">kW·h</span></div>
 <div class="line">W = P t</div>
 <div class="line">W = 0.024 × 10</div>
@@ -233,7 +234,7 @@
 <div class="box ex"><span class="tag">مسألة (4) من الكتاب</span>
 <p class="q">سخان كهربائي يستهلك قدرة <span class="ltr">2 kW</span> شغل لمدة ست ساعات. ما كلفة الطاقة المستهلكة إذا علمت أن ثمن <span class="ltr">kW·h</span> الواحد <span class="ltr">100</span> دينار؟</p>
 <div class="sol">
-<div class="st"><b>المعطيات:</b> <span class="ltr">P = 2 kW &nbsp;|&nbsp; t = 6 h</span> &nbsp;|&nbsp; ثمن الوحدة 100 دينار</div>
+<div class="st"><b>المعطيات:</b> <span class="ltr gv">P = 2 kW &nbsp;|&nbsp; t = 6 h</span> &nbsp;|&nbsp; ثمن الوحدة 100 دينار</div>
 <div class="st"><b>المطلوب:</b> الكلفة</div>
 <div class="line">W = P t = 2 × 6 = 12 kW·h</div>
 <div class="line">الكلفة = 12 × 100 = 1200 دينار</div>

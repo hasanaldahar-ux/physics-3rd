@@ -10,9 +10,9 @@ def ans_ltr(a):
     # كل مقطع رياضي (رموز وأعداد ووحدات) يُعزل LTR كي لا تنقلب الوحدة أو % أو الكسر في سطر الجواب
     if '<' in a: return a
     def w(m):
-        t = m.group(0); core = t.strip()
+        t = m.group(0); lead = re.match(r'[\s=≈]*', t).group(0); core = t[len(lead):].rstrip()
         if not re.search(r'\d', core): return t
-        return t[:len(t) - len(t.lstrip())] + f'<span class="ltr">{core}</span>' + t[len(t.rstrip()):]
+        return lead + f'<span class="ltr">{core}</span>' + t[len(lead) + len(core):]
     return re.sub(r'[^\u0600-\u06FF،]+', w, a)
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = int(sys.argv[1])
@@ -31,7 +31,8 @@ def rk(s):
 used = set()
 def years(pat, ch=None):
     rx = re.compile(pat)
-    hit = [i for i, r in enumerate(rows) if (r['ch'] == (ch or N)) and rx.search(r['t'] + '|' + r['q'])]
+    chs = {int(c) for c in str(ch)} if ch else {N}  # ⟦Y36:…⟧ = الفصلان 3 و6 معاً
+    hit = [i for i, r in enumerate(rows) if r['ch'] in chs and rx.search(r['t'] + '|' + r['q'])]
     if not hit: print('!! no match for pattern:', pat)
     used.update(hit)
     return sorted({rows[i]['r'] for i in hit}, key=rk)
@@ -40,10 +41,10 @@ if '⟦PROBLEMS⟧' in src:
     sys.path.insert(0, f'{R}/tools'); import importlib, probgen
     pm = importlib.import_module(f'probs_ch{N}')
     src = src.replace('⟦PROBLEMS⟧', probgen.build(pm.SPEC, [(i, r) for i, r in enumerate(rows) if r['ch'] == N], used.add))
-src = re.sub(r'⟦Y(\d)?:([^⟧]*)⟧', lambda m: '<p class="wzq">' + chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)) + '</p>', src)
-src = re.sub(r'⟦YS(\d)?:([^⟧]*)⟧', lambda m: chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)), src)
+src = re.sub(r'⟦Y(\d+)?:([^⟧]*)⟧', lambda m: '<p class="wzq">' + chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)) + '</p>', src)
+src = re.sub(r'⟦YS(\d+)?:([^⟧]*)⟧', lambda m: chips(years(m.group(2), int(m.group(1)) if m.group(1) else None)), src)
 # مراجع نصية مثل {{X:...}} للاستبعاد الصريح (أسئلة مكررة النص تُحسب مغطاة)
-src = re.sub(r'⟦X(\d)?:([^⟧]*)⟧', lambda m: (years(m.group(2), int(m.group(1)) if m.group(1) else None), '')[1], src)
+src = re.sub(r'⟦X(\d+)?:([^⟧]*)⟧', lambda m: (years(m.group(2), int(m.group(1)) if m.group(1) else None), '')[1], src)
 
 LTR = lambda s: re.sub(r'([+−]?\d[\d.,×⁻⁰¹²³⁴⁵⁶⁷⁸⁹]*\s*(?:μC|nC|kWh|kW|W|V|A|Ω|C|N/C|N|cm|m²|m|s|J|Hz|turns|لفة)?)(?![^<]*>)', r'<span class="ltr">\1</span>', s)
 cnt = [0]
@@ -58,8 +59,8 @@ def prob(m):
     ys = chips(years(d['y'])) if 'y' in d else chips(sorted(d['yr'].split(','), key=rk)) if 'yr' in d else ''
     head = f'<div class="box ex" data-lab="مسألة {cnt[0]}"><span class="tag"></span><p class="q">{d["q"]}</p>' + (f'<p class="wzq">{ys}</p>' if ys else '')
     if 'ref' in d: return head + f'<p class="ref">{d["ref"]}</p></div>'
-    sol = f'<div class="st"><b>المعطيات:</b> <span class="ltr">{d["giv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
-    if d.get('cnv'): sol += f'<div class="st"><b>التحويلات:</b> <span class="ltr">{d["cnv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
+    sol = f'<div class="st"><b>المعطيات:</b> <span class="ltr gv">{d["giv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
+    if d.get('cnv'): sol += f'<div class="st"><b>التحويلات:</b> <span class="ltr gv">{d["cnv"].replace("|", "&nbsp;|&nbsp;")}</span></div>'
     if d.get('prep'): sol += f'<div class="st"><b>التهيئة:</b> {d["prep"]}</div>'
     sol += f'<div class="st"><b>المطلوب:</b> {d["want"]}</div>' + ''.join(f'<div class="line">{l}</div>' for l in d['l']) + f'<p class="ans">{ans_ltr(d["ans"])}</p>'
     return head + f'<div class="sol">{sol}</div></div>'

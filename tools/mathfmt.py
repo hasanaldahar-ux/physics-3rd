@@ -95,7 +95,7 @@ def sol_cols(html):
                     # نأخذ النص المجرد ثم نعيد تنسيق كل بند وحده، وإلا ضاع خط الكسر (V₂V₁ = 12)
                     bs = BeautifulSoup(inner, 'html.parser')
                     for fr in bs.select('span.fr')[::-1]:
-                        a, b = fr.find_all('span', recursive=False)[:2]; fr.replace_with(f'{a.get_text()} / {b.get_text()}')
+                        a, b = fr.find_all('span', recursive=False)[:2]; fr.replace_with(f'({a.get_text()} / {b.get_text()})')
                     txt = bs.get_text()
                     items = [f'<span class="ltr">{expr(t.strip())}</span>' for t in re.split(r'\s*\|\s*', txt.replace('\xa0', ' ')) if t.strip()]
                     (giv if lab == 'المعطيات' else cnv).extend(items)
@@ -172,4 +172,4 @@ def units_ltr(html):
         else:
             if any(s for _, s in stack) or not stack: out.append(tok)
             else: out.append(_UNIT_RE.sub(r'<span class="ltr">\1</span>', tok))
-    return ''.join(out)
+    return re.sub(r'\(<span class="ltr">([^<]*)</span>\)', r'<span class="ltr">(\1)</span>', ''.join(out))
