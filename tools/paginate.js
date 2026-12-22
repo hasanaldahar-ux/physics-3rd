@@ -109,6 +109,8 @@ window.BUILD = async function (opt) {
     book.appendChild(pg); const main = pg.querySelector('main'); pages.push({ pg, main, head: h, lessons: [], banks: [] }); return pages[pages.length - 1];
   }
   const fits = m => m.scrollHeight <= m.clientHeight + 1;
+  const needs = x => { const w = x.style.whiteSpace; x.style.whiteSpace = 'nowrap'; const h = x.closest('.ln') || x, r = x.scrollWidth > x.clientWidth + 1 || h.scrollWidth > h.clientWidth + 1; x.style.whiteSpace = w; return r; };
+  const solBad = el => [...el.querySelectorAll('.sol .line,.sol .it,.sol .pt')].some(needs) || [...el.querySelectorAll('.sol .ln,.sol .g,.sol .c,.sol')].some(x => x.scrollWidth > x.clientWidth + 1);
   let cur = null; const divAt = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
@@ -116,6 +118,11 @@ window.BUILD = async function (opt) {
     if (!cur || b.brk || cur.head[1] !== b.head[1] && b.brk) cur = newPage(b.head);
     if (cur.head[1] !== b.head[1] && cur.main.children.length === 0) { cur.pg.remove(); pages.pop(); cur = newPage(b.head); }
     cur.main.appendChild(b.el);
+    // فحص الحل: أي سطر رياضي ينكسر أو يخرج من مربعه
+    if (b.el.querySelector && b.el.querySelector('.sol')) {
+      if (b.el.matches('.g2') && solBad(b.el)) { b.el.remove(); blocks.splice(i, 1, ...[...b.el.children].map(k => ({ el: k, head: b.head, keep: false }))); i--; continue; }
+      b.el.querySelectorAll('.gs.n2,.gs.n3').forEach(g => { if (solBad(g)) g.classList.add('one'); });
+    }
     if (!fits(cur.main)) {
       b.el.remove();
       // جدول طويل: يُقسم صفوفاً مع تكرار رأسه
@@ -135,6 +142,7 @@ window.BUILD = async function (opt) {
       if (old.main.children.length === 0) { old.pg.remove(); pages.splice(pages.indexOf(old), 1); }
     }
   }
+  { const bad = [...book.querySelectorAll('main .sol')].filter(s => solBad(s.parentNode)); if (bad.length) console.warn('SOLWRAP', bad.length, bad.slice(0, 40).map(s => (s.parentNode.querySelector('.q') || s.parentNode).textContent.slice(0, 40)).join(' | ')); }
   // سجل المواضيع والأقسام لكل صفحة (للفهرس)
   pages.forEach((p, i) => { p.main.querySelectorAll('.kn').forEach(k => { const s = k.children; p.lessons.push([s[0].textContent, s[1].textContent]); }); });
   // توزيع الفراغ: إن بقي فراغ كبير في الصفحة تُباعد الكتل قليلاً (كما في القالب)
